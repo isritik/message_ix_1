@@ -22,6 +22,8 @@ distance^b as the pattern, b = distance coefficient of Diogo's gravity
 regression for that ship type. Shipping is fuelled in the exporting region.
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -62,17 +64,40 @@ def region_distances(ship_type):
     return (d["distw_harmonic"] * d["w"]).groupby([d.o, d.d]).sum() / d["w"].groupby([d.o, d.d]).sum()
 
 
-def gravity_flows(exports, imports, distance, b, iterations=200):
-    """2020 route flows that match MESSAGE's exports and imports, with
-    flow ~ distance^b (iterative proportional fitting); no flow within a region."""
+def gravity_flows(exports, imports, distance, b, observed=None, iterations=200):
+    """2020 route flows that match MESSAGE's exports and imports (iterative
+    proportional fitting); no flow within a region. The starting pattern is the
+    observed BACI 2020 trade where there is any, else distance^b (gravity)."""
     o_nodes, d_nodes = list(exports.index), list(imports.index)
     f = pd.DataFrame([[distance.get((o, d), np.nan) ** b if o != d else 0.0 for d in d_nodes] for o in o_nodes],
                      index=o_nodes, columns=d_nodes).fillna(0.0)
-    imports = imports * exports.sum() / imports.sum()  # the pool is lossless: same totals
+    if observed is not None and observed.sum() > 0:
+        obs = pd.DataFrame([[observed.get((o, d), 0.0) if o != d else 0.0 for d in d_nodes] for o in o_nodes],
+                           index=o_nodes, columns=d_nodes)
+        # observed pattern; routes BACI does not see get a small gravity-based start
+        f = obs + 1e-3 * f / f.values.sum() * obs.values.sum()
+    # In the base, part of the exports went to the R12_GLB bunker pool, not to an
+    # importer; after regionalisation that fuel is bunkered at home. So the
+    # imports are the trade between regions, and exports are scaled to them.
+    exports = exports * imports.sum() / exports.sum()
     for _ in range(iterations):
         f = f.mul((exports / f.sum(axis=1)).fillna(0), axis=0)
         f = f.mul((imports / f.sum(axis=0)).fillna(0), axis=1)
     return f
+
+
+BACI = Path(__file__).parent / "data" / "baci_energy_trade.csv"  # written by baci_energy.py
+BACI_FUEL = {"crudeoil": "crudeoil", "lightoil": "oil products", "fueloil": "oil products", "LNG": "LNG",
+             "coal": "coal"}  # BACI cannot split light and heavy products at HS6
+TOLERANCE_2020 = 0.05  # 2020 route flows held within +-5% of the calibrated pattern
+
+
+def observed_flows(fuel):
+    if not BACI.exists():
+        return None
+    o = pd.read_csv(BACI)
+    o = o[(o.year == FMY) & (o.fuel == BACI_FUEL[fuel])]
+    return o.set_index(["origin", "destination"])["GWa"]
 
 
 def bilateralise(scen, base):
@@ -88,13 +113,14 @@ def bilateralise(scen, base):
             exp, _, imp, sector, _ = FUELS[fuel]
             e = act[act.technology == exp].groupby("node_loc")["lvl"].sum()
             i = act[act.technology == imp].groupby("node_loc")["lvl"].sum()
-            flow[fuel] = gravity_flows(e[e > 0], i[i > 0], dist[ship_type], b[f"{ship_type}_value"])
+            flow[fuel] = gravity_flows(e[e > 0], i[i > 0], dist[ship_type], b[f"{ship_type}_value"],
+                                       observed_flows(fuel))
             tkm += sum(flow[fuel].loc[o, d] * dist[ship_type].get((o, d), 0.0)
                        for o in flow[fuel].index for d in flow[fuel].columns)
             # shipping energy the exporters needed so far (set by link_cargo)
             old = scen.par("input", filters={"technology": [exp], "commodity": [sector], "year_act": [FMY]})
-            if len(old):
-                target += (old.groupby("node_loc")["value"].first() * e).sum()
+            if len(old):  # same coefficient, on the trade between regions (= imports)
+                target += old["value"].iloc[0] * i.sum()
         k[ship_type] = target / tkm if tkm else 0.0
         print(f"{ship_type}: 2020 shipping {target:.2f} GWa over {tkm:.0f} GWa*km -> k = {k[ship_type]:.3e} per km")
 
@@ -139,6 +165,17 @@ def bilateralise(scen, base):
         for par, r in rows.items():
             if r:
                 scen.add_par(par, pd.concat(r))
+
+        # 2020: each route carries at least 95% of its calibrated (observed) flow.
+        # Only a lower bound: exporters' growth limits still hold their 2020
+        # exports near the 2015 level, which included fuel for the old global
+        # bunker pool, and that extra fuel must be free to go somewhere.
+        f = flow[fuel]
+        pins = [(o, f"{trd}_{d.split('_')[1]}", f.loc[o, d]) for o, d in routes
+                if o in f.index and d in f.columns and f.loc[o, d] > 1e-3]
+        scen.add_par("bound_activity_lo", pd.DataFrame({
+            "node_loc": [p[0] for p in pins], "technology": [p[1] for p in pins], "year_act": FMY, "mode": "M1",
+            "time": "year", "value": [p[2] * (1 - TOLERANCE_2020) for p in pins], "unit": "GWa"}))
         print(f"{fuel}: {len(routes)} routes ({len(exporters)} exporters x {len(importers)} importers)")
 
     # nothing else may still use the pool
