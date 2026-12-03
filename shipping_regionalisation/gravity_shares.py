@@ -19,8 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from regional_demand import DATA_DIR, DROP_ISO, iso_to_r12
-
+DATA_DIR = Path(r"C:\Users\ritika\OneDrive - NTNU\Documents\Message model")
+DROP_ISO = {"BLM", "GGY", "IOT", "JEY", "MAF"}  # < 0.01% of energy, not in the R12 code list
 GRAVITY = Path(r"C:\Users\ritika\OneDrive - NTNU\Documents\gravity_model-main\gravity_model-main"
                r"\outputs\dataframes\bilateral_energy.csv")
 OUT = Path(__file__).parent / "data" / "gravity_shares.csv"
@@ -32,6 +32,14 @@ SEGMENT = {
 }
 SHORT_KM = 1000
 MODEL_YEARS = [2020, 2025, 2030, 2035, 2040, 2045, 2050, 2055, 2060, 2070, 2080, 2090, 2100, 2110]
+
+
+def iso_to_r12():
+    """Country ISO3 code -> R12 region name without prefix (e.g. "WEU")."""
+    from message_ix_models.model.structure import get_codes
+
+    world = [c for c in get_codes("node/R12") if c.id == "World"][0]
+    return {country.id: region.id.replace("R12_", "") for region in world.child for country in region.child}
 
 
 def growth_table(ssp: str) -> pd.DataFrame:
