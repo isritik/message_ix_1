@@ -1,4 +1,4 @@
-"""Stage 1: move MariTEAM shipping demand and bunkering to the R12 regions
+﻿"""Stage 1: move MariTEAM shipping demand and bunkering to the R12 regions
 (REBUILD.md section 2.2).
 
 regionalize_shipping(scen, shares) works on a checked-out clone of the base.
@@ -70,6 +70,8 @@ class Regionalizer:
                              if t.endswith("bunker") and not t.endswith("tobunker")]
         self.tobunker_techs = [v[0] for v in FUELS.values()]
         self.years = sorted(sh["year"].unique())
+        self.sectors = list(SECTORS)          # bunker modes moved to the regions
+        self.demand_sectors = list(SECTORS)   # sectors whose R12_GLB demand is split
 
     def log(self, msg):
         log.info(msg)
@@ -83,7 +85,7 @@ class Regionalizer:
 
     # 1 ------------------------------------------------------------------------
     def _split_demand(self):
-        d = self.scen.par("demand", filters={"node": GLB, "commodity": SECTORS})
+        d = self.scen.par("demand", filters={"node": GLB, "commodity": self.demand_sectors})
         rows = []
         for node in REGIONS:
             f = [self.sector_share(c, y, node) for c, y in zip(d["commodity"], d["year"])]
@@ -96,7 +98,7 @@ class Regionalizer:
         # weight of each region in all MariTEAM demand, per year (for limits and history)
         tot = new.groupby(["year", "node"])["value"].sum()
         self.weight = (tot / tot.groupby(level="year").transform("sum")).fillna(0)
-        self.log(f"demand: {len(SECTORS)} sectors split over {len(REGIONS)} regions; "
+        self.log(f"demand: {len(self.demand_sectors)} sectors split over {len(REGIONS)} regions; "
                  f"2020 weights {self.weight.xs(2020, level='year').round(3).to_dict()}")
 
     def region_weight(self, year, node):
@@ -121,7 +123,7 @@ class Regionalizer:
                     self.scen.add_par(par, pd.concat(
                         [alls.assign(node_loc=n, value=alls["value"] * [self.region_weight(y, n) for y in alls["year_act"]])
                          for n in REGIONS], ignore_index=True))
-            df = df[df["mode"].isin(SECTORS)]
+            df = df[df["mode"].isin(self.sectors)]
             if df.empty:
                 continue
             src = df[~df["technology"].isin(skip)]
@@ -219,8 +221,8 @@ class Regionalizer:
         for st in ("map_shares_commodity_share", "map_shares_commodity_total"):
             df = self.scen.set(st)
             df = df[df["shares"].isin(SHARES)]
-            new = [df[~df["mode"].isin(SECTORS)].assign(node_share="World")]
-            reg = df[df["mode"].isin(SECTORS)]
+            new = [df[~df["mode"].isin(self.sectors)].assign(node_share="World")]
+            reg = df[df["mode"].isin(self.sectors)]
             for node in REGIONS:
                 new.append(reg.assign(node_share="World", node=node))
             self.scen.remove_set(st, df)
@@ -254,3 +256,4 @@ class Regionalizer:
 
 def regionalize_shipping(scen, shares: pd.DataFrame, ssp: str = "SSP2", base=None):
     Regionalizer(scen, shares, ssp, base).run()
+
