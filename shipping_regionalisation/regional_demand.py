@@ -56,7 +56,7 @@ GRAVITY = {
 DROP_ISO = {"BLM", "GGY", "IOT", "JEY", "MAF"}
 MODEL_YEARS = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040,
                2045, 2050, 2055, 2060, 2070, 2080, 2090, 2100, 2110]
-BASE_YEAR = 2025  # first year in bilateral_data.csv
+BASE_YEAR = 2020
 
 
 def iso_to_r12() -> dict[str, str]:
@@ -89,6 +89,47 @@ def route_matrix(path: Path | None = None) -> pd.DataFrame:
         df = df.dropna(subset=["o", "d"])
     gwa = df["energy_mj"] * 1e6 / 3.1536e16  # MJ -> GWa
     return df.assign(value=gwa).groupby(["o", "d", "segment"], as_index=False)["value"].sum()
+
+
+def country_iso3(name: str) -> str | None:
+    import pycountry
+
+    fixes = {"Turkey": "TUR", "Micronesia": "FSM", "Kosovo": "XKX", "Taiwan": "TWN",
+             "Democratic Republic of the Congo": "COD", "Republic of Korea": "KOR",
+             "Korea": "KOR", "Laos": "LAO", "Cape Verde": "CPV", "Swaziland": "SWZ",
+             "Curacao": "CUW", "Reunion": "REU", "Ivory Coast": "CIV",
+             "United States Virgin Islands": "VIR"}
+    if name in fixes:
+        return fixes[name]
+    # the API returns some accented names with "?" in place of the letter
+    for start, code in (("C?te d", "CIV"), ("Cura", "CUW"), ("R?union", "REU")):
+        if name.startswith(start):
+            return code
+    try:
+        return pycountry.countries.lookup(name).alpha_3
+    except LookupError:
+        try:
+            return pycountry.countries.search_fuzzy(name)[0].alpha_3
+        except LookupError:
+            return None
+
+
+def drivers_ssp_db(path: Path | None = None) -> pd.DataFrame:
+    """GDP and population per R12 region, SSP and year from the SSP database
+    (data/ssp_gdp_pop_country.csv, written by fetch_ssp_drivers.py)."""
+    df = pd.read_csv(path or OUT_DIR / "ssp_gdp_pop_country.csv")
+    names = df["region"].unique()
+    iso = {n: country_iso3(n) for n in names}
+    missing = [n for n, i in iso.items() if i is None]
+    if missing:
+        print("SSP regions without ISO3 (dropped):", missing)
+    m = iso_to_r12()
+    df["region"] = df["region"].map(iso).map(m)
+    df = df.dropna(subset=["region"])
+    df["var"] = df["variable"].map({"GDP|PPP": "gdp", "Population": "pop"})
+    df["ssp"] = df["scenario"].str[-1].astype(int)
+    out = df.pivot_table(index=["ssp", "region", "year"], columns="var", values="value", aggfunc="sum")
+    return out.reset_index()
 
 
 def drivers(path: Path | None = None) -> pd.DataFrame:
@@ -137,7 +178,7 @@ def main(attribution: str = "origin") -> pd.DataFrame:
     routes = route_matrix()
     intra = routes.loc[routes.o == routes.d, "value"].sum() / routes["value"].sum()
     print(f"route energy {routes['value'].sum():.1f} GWa, intra-region {intra:.1%}")
-    sh = shares(routes, drivers(), attribution)
+    sh = shares(routes, drivers_ssp_db(), attribution)
     sh.to_csv(OUT_DIR / "regional_shipping_shares.csv", index=False)
     check = sh[(sh.ssp == "SSP2") & (sh.segment == "container") & sh.year.isin([2020, 2050, 2100])]
     print((check.pivot(index="node", columns="year", values="share") * 100).round(1))
