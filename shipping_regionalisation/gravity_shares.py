@@ -55,7 +55,7 @@ def growth_table(ssp: str) -> pd.DataFrame:
     return rel, exp
 
 
-def main(ssp="SSP2"):
+def shares_for(ssp):
     rel, exp = growth_table(f"{ssp}-Baseline")
     f = pd.read_csv(DATA_DIR / "final_compiled.csv", index_col=0)
     f = f[f["ship_type"].isin(SEGMENT) & ~f["iso3_o"].isin(DROP_ISO) & ~f["iso3_d"].isin(DROP_ISO)]
@@ -89,14 +89,18 @@ def main(ssp="SSP2"):
         s = e[col] / e[col].groupby(level=["segment", "haul"]).transform("sum")
         rows.append(s.rename("share").reset_index().assign(year=year))
     out = pd.concat(rows).assign(ssp=ssp)[["ssp", "segment", "haul", "year", "node", "share"]]
-    OUT.parent.mkdir(exist_ok=True)
-    out.to_csv(OUT, index=False)
     short = f.loc[f.haul == "short", "energy_mj"].sum() / f["energy_mj"].sum()
     print(f"voyage energy matched to gravity routes: {1 - share_unmatched:.1%}; short haul {short:.1%}")
     for haul in ("long", "short"):
         c = out[(out.segment == "container") & (out.haul == haul) & out.year.isin([2020, 2050, 2100])]
         print(f"container {haul}:\n", (c.pivot(index="node", columns="year", values="share") * 100).round(1))
     return out
+
+
+def main(ssps=("SSP1", "SSP2", "SSP3")):
+    out = pd.concat([shares_for(s) for s in ssps])
+    OUT.parent.mkdir(exist_ok=True)
+    out.to_csv(OUT, index=False)
 
 
 if __name__ == "__main__":

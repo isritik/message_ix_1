@@ -1,6 +1,9 @@
-"""Shipping transition + bilateral energy trade (phase 1), SSP2 baseline.
+"""Shipping transition + bilateral energy trade, no-policy baseline for one SSP.
 
-    python run_bilateral.py [--no-solve]
+    python run_bilateral.py [SSP1|SSP2|SSP3] [--no-solve]
+
+The energy system is always the SSP2 v6.6 base; the SSP sets the shipping
+demand (MariTEAM levels and gravity-model regional shares).
 """
 
 import sys
@@ -16,8 +19,8 @@ from regionalise_shipping import build
 
 MODEL = "MESSAGEix Materials R12"
 BASE = "SSP2 v6.6 IIASA"
-NAME = "SSP2 v6.6 shipping bilateral SSP2-Baseline"
-SSP = "SSP2"
+SSP = next((a for a in sys.argv[1:] if a.startswith("SSP")), "SSP2")
+NAME = f"SSP2 v6.6 shipping bilateral {SSP}-Baseline"
 HERE = Path(__file__).parent
 MARITEAM = Path(r"C:\Users\ritika\OneDrive - NTNU\Documents\Message model\mariteam_compiled.csv")
 

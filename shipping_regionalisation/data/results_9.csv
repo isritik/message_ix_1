@@ -1,0 +1,700 @@
+ssp,policy,variable,year,value
+SSP1,no policy,total CO2 (GtCO2),2020,44.94414101316143
+SSP1,no policy,total CO2 (GtCO2),2030,41.09340524943835
+SSP1,no policy,total CO2 (GtCO2),2050,41.83613809539374
+SSP1,no policy,total CO2 (GtCO2),2070,41.31283641718129
+SSP1,no policy,total CO2 (GtCO2),2100,43.53118222905292
+SSP1,no policy,ship CO2 (MtCO2),2020,618.4141142688467
+SSP1,no policy,ship CO2 (MtCO2),2030,697.943787468298
+SSP1,no policy,ship CO2 (MtCO2),2050,818.817617128972
+SSP1,no policy,ship CO2 (MtCO2),2070,707.4176376257343
+SSP1,no policy,ship CO2 (MtCO2),2100,509.14402737368977
+SSP1,no policy,ship fuel hydrogen (GWa),2020,0.0
+SSP1,no policy,ship fuel hydrogen (GWa),2030,0.0
+SSP1,no policy,ship fuel hydrogen (GWa),2050,0.0
+SSP1,no policy,ship fuel hydrogen (GWa),2070,16.528881506463534
+SSP1,no policy,ship fuel hydrogen (GWa),2100,20.49801065216358
+SSP1,no policy,ship fuel LNG (GWa),2020,9.245880307920588
+SSP1,no policy,ship fuel LNG (GWa),2030,33.51705692768697
+SSP1,no policy,ship fuel LNG (GWa),2050,98.21658819747678
+SSP1,no policy,ship fuel LNG (GWa),2070,87.61431232076136
+SSP1,no policy,ship fuel LNG (GWa),2100,20.57214598890847
+SSP1,no policy,ship fuel ammonia (GWa),2020,0.0
+SSP1,no policy,ship fuel ammonia (GWa),2030,0.0
+SSP1,no policy,ship fuel ammonia (GWa),2050,0.0
+SSP1,no policy,ship fuel ammonia (GWa),2070,12.212692824002566
+SSP1,no policy,ship fuel ammonia (GWa),2100,17.35163235973642
+SSP1,no policy,ship fuel electricity (GWa),2030,0.0
+SSP1,no policy,ship fuel electricity (GWa),2050,0.0
+SSP1,no policy,ship fuel electricity (GWa),2070,0.0
+SSP1,no policy,ship fuel electricity (GWa),2100,0.0
+SSP1,no policy,ship fuel ethanol (GWa),2020,0.0
+SSP1,no policy,ship fuel ethanol (GWa),2030,0.25304921788471363
+SSP1,no policy,ship fuel ethanol (GWa),2050,0.0
+SSP1,no policy,ship fuel ethanol (GWa),2070,18.26293932836416
+SSP1,no policy,ship fuel ethanol (GWa),2100,23.361873890168376
+SSP1,no policy,ship fuel fuel oil (GWa),2020,218.007296306312
+SSP1,no policy,ship fuel fuel oil (GWa),2030,256.11769744429773
+SSP1,no policy,ship fuel fuel oil (GWa),2050,250.38145175583728
+SSP1,no policy,ship fuel fuel oil (GWa),2070,115.30647795543622
+SSP1,no policy,ship fuel fuel oil (GWa),2100,24.032307727310055
+SSP1,no policy,ship fuel light oil (GWa),2020,30.500032027091965
+SSP1,no policy,ship fuel light oil (GWa),2030,17.609314149202017
+SSP1,no policy,ship fuel light oil (GWa),2050,3.853174296246232
+SSP1,no policy,ship fuel light oil (GWa),2070,48.68787984400724
+SSP1,no policy,ship fuel light oil (GWa),2100,0.0
+SSP1,no policy,ship fuel methanol (GWa),2020,0.0
+SSP1,no policy,ship fuel methanol (GWa),2030,0.25304921788471363
+SSP1,no policy,ship fuel methanol (GWa),2050,20.41760276403173
+SSP1,no policy,ship fuel methanol (GWa),2070,83.12856392370826
+SSP1,no policy,ship fuel methanol (GWa),2100,229.82972648982224
+SSP1,no policy,ship fuel total (GWa),2020,257.7532086413246
+SSP1,no policy,ship fuel total (GWa),2030,307.75016695695615
+SSP1,no policy,ship fuel total (GWa),2050,372.86881701359204
+SSP1,no policy,ship fuel total (GWa),2070,381.74174770274334
+SSP1,no policy,ship fuel total (GWa),2100,335.6456971081092
+SSP1,no policy,trade LNG (EJ),2020,11.686038979955063
+SSP1,no policy,trade LNG (EJ),2030,9.889780731231266
+SSP1,no policy,trade LNG (EJ),2050,4.807804638948396
+SSP1,no policy,trade LNG (EJ),2070,3.0665472127293896
+SSP1,no policy,trade LNG (EJ),2100,6.1825371676887615
+SSP1,no policy,trade coal (EJ),2020,22.384674219938226
+SSP1,no policy,trade coal (EJ),2030,11.228675031608413
+SSP1,no policy,trade coal (EJ),2050,0.11963523890934948
+SSP1,no policy,trade coal (EJ),2070,0.11963523890934948
+SSP1,no policy,trade coal (EJ),2100,0.07495479750341941
+SSP1,no policy,trade crude (EJ),2020,42.35297209302749
+SSP1,no policy,trade crude (EJ),2030,40.91207932475539
+SSP1,no policy,trade crude (EJ),2050,24.256817901474047
+SSP1,no policy,trade crude (EJ),2070,6.7827028219211805
+SSP1,no policy,trade crude (EJ),2100,0.6871008945710158
+SSP1,no policy,trade fuel oil (EJ),2020,3.9188510812466757
+SSP1,no policy,trade fuel oil (EJ),2030,2.0164923482723305
+SSP1,no policy,trade fuel oil (EJ),2050,4.0520508069620895
+SSP1,no policy,trade fuel oil (EJ),2070,4.0523283560156935
+SSP1,no policy,trade fuel oil (EJ),2100,8.423033042460956
+SSP1,no policy,trade light oil (EJ),2020,17.814245969553046
+SSP1,no policy,trade light oil (EJ),2030,29.105158616670547
+SSP1,no policy,trade light oil (EJ),2050,55.00386094012534
+SSP1,no policy,trade light oil (EJ),2070,47.7871752701934
+SSP1,no policy,trade light oil (EJ),2100,53.46267145962389
+SSP1,1000f,total CO2 (GtCO2),2030,37.01493865402101
+SSP1,1000f,total CO2 (GtCO2),2050,16.43007625416723
+SSP1,1000f,total CO2 (GtCO2),2070,-4.443080840204377
+SSP1,1000f,total CO2 (GtCO2),2100,-19.17018600093689
+SSP1,1000f,ship CO2 (MtCO2),2030,660.0022750443101
+SSP1,1000f,ship CO2 (MtCO2),2050,633.8092116062369
+SSP1,1000f,ship CO2 (MtCO2),2070,300.17118762681497
+SSP1,1000f,ship CO2 (MtCO2),2100,8.779624585078864
+SSP1,1000f,ship fuel hydrogen (GWa),2020,0.0
+SSP1,1000f,ship fuel hydrogen (GWa),2030,0.0
+SSP1,1000f,ship fuel hydrogen (GWa),2050,9.703975680391974
+SSP1,1000f,ship fuel hydrogen (GWa),2070,38.04622279247782
+SSP1,1000f,ship fuel hydrogen (GWa),2100,81.6702935508263
+SSP1,1000f,ship fuel LNG (GWa),2020,0.0
+SSP1,1000f,ship fuel LNG (GWa),2030,32.782241510614114
+SSP1,1000f,ship fuel LNG (GWa),2050,102.85994913234323
+SSP1,1000f,ship fuel LNG (GWa),2070,75.85782880052484
+SSP1,1000f,ship fuel LNG (GWa),2100,5.9758126277211066
+SSP1,1000f,ship fuel ammonia (GWa),2020,0.0
+SSP1,1000f,ship fuel ammonia (GWa),2030,0.0
+SSP1,1000f,ship fuel ammonia (GWa),2050,0.0
+SSP1,1000f,ship fuel ammonia (GWa),2070,0.0
+SSP1,1000f,ship fuel ammonia (GWa),2100,1.0189298012207049
+SSP1,1000f,ship fuel electricity (GWa),2030,0.0
+SSP1,1000f,ship fuel electricity (GWa),2050,6.810088901705853
+SSP1,1000f,ship fuel electricity (GWa),2070,83.41990178334113
+SSP1,1000f,ship fuel electricity (GWa),2100,44.2207689892026
+SSP1,1000f,ship fuel ethanol (GWa),2020,0.0
+SSP1,1000f,ship fuel ethanol (GWa),2030,0.25304921788471363
+SSP1,1000f,ship fuel ethanol (GWa),2050,20.959837927726642
+SSP1,1000f,ship fuel ethanol (GWa),2070,75.76009282535144
+SSP1,1000f,ship fuel ethanol (GWa),2100,201.6068579430534
+SSP1,1000f,ship fuel fuel oil (GWa),2020,0.0
+SSP1,1000f,ship fuel fuel oil (GWa),2030,241.8563337426646
+SSP1,1000f,ship fuel fuel oil (GWa),2050,184.35601661420395
+SSP1,1000f,ship fuel fuel oil (GWa),2070,70.72650726625668
+SSP1,1000f,ship fuel fuel oil (GWa),2100,3.5983071552248513
+SSP1,1000f,ship fuel light oil (GWa),2020,0.0
+SSP1,1000f,ship fuel light oil (GWa),2030,16.79922390393845
+SSP1,1000f,ship fuel light oil (GWa),2050,3.1289241149368086
+SSP1,1000f,ship fuel light oil (GWa),2070,0.5393511812650279
+SSP1,1000f,ship fuel light oil (GWa),2100,0.0
+SSP1,1000f,ship fuel methanol (GWa),2020,0.0
+SSP1,1000f,ship fuel methanol (GWa),2030,0.2530492178847137
+SSP1,1000f,ship fuel methanol (GWa),2050,5.259615723995008
+SSP1,1000f,ship fuel methanol (GWa),2070,0.43876528643922497
+SSP1,1000f,ship fuel methanol (GWa),2100,0.0
+SSP1,1000f,ship fuel total (GWa),2020,0.0
+SSP1,1000f,ship fuel total (GWa),2030,291.94389759298656
+SSP1,1000f,ship fuel total (GWa),2050,333.0784080953035
+SSP1,1000f,ship fuel total (GWa),2070,344.7886699356562
+SSP1,1000f,ship fuel total (GWa),2100,338.090970067249
+SSP1,1000f,trade LNG (EJ),2020,0.0
+SSP1,1000f,trade LNG (EJ),2030,11.123965249987405
+SSP1,1000f,trade LNG (EJ),2050,4.481127787764641
+SSP1,1000f,trade LNG (EJ),2070,2.4334350673486065
+SSP1,1000f,trade LNG (EJ),2100,0.6342632903497755
+SSP1,1000f,trade coal (EJ),2020,0.0
+SSP1,1000f,trade coal (EJ),2030,11.459969646071102
+SSP1,1000f,trade coal (EJ),2050,0.24452209219764032
+SSP1,1000f,trade coal (EJ),2070,0.002626557679311576
+SSP1,1000f,trade coal (EJ),2100,0.0
+SSP1,1000f,trade crude (EJ),2020,0.0
+SSP1,1000f,trade crude (EJ),2030,36.599233682084545
+SSP1,1000f,trade crude (EJ),2050,10.648502197414388
+SSP1,1000f,trade crude (EJ),2070,1.3548599313913232
+SSP1,1000f,trade crude (EJ),2100,0.15728660643164225
+SSP1,1000f,trade fuel oil (EJ),2020,0.0
+SSP1,1000f,trade fuel oil (EJ),2030,2.742502355563594
+SSP1,1000f,trade fuel oil (EJ),2050,5.273277556450115
+SSP1,1000f,trade fuel oil (EJ),2070,5.747379277113318
+SSP1,1000f,trade fuel oil (EJ),2100,1.514082741538714
+SSP1,1000f,trade light oil (EJ),2020,0.0
+SSP1,1000f,trade light oil (EJ),2030,29.56778968346021
+SSP1,1000f,trade light oil (EJ),2050,24.343119807998313
+SSP1,1000f,trade light oil (EJ),2070,10.658492059970836
+SSP1,1000f,trade light oil (EJ),2100,2.0649368389687455
+SSP1,600f,total CO2 (GtCO2),2030,35.55751324655983
+SSP1,600f,total CO2 (GtCO2),2050,11.161485983658844
+SSP1,600f,total CO2 (GtCO2),2070,-7.373862169593024
+SSP1,600f,total CO2 (GtCO2),2100,-19.877557663499328
+SSP1,600f,ship CO2 (MtCO2),2030,633.9170559174992
+SSP1,600f,ship CO2 (MtCO2),2050,482.5874320574923
+SSP1,600f,ship CO2 (MtCO2),2070,186.6630298441888
+SSP1,600f,ship CO2 (MtCO2),2100,3.813840638941041
+SSP1,600f,ship fuel hydrogen (GWa),2020,0.0
+SSP1,600f,ship fuel hydrogen (GWa),2030,0.0
+SSP1,600f,ship fuel hydrogen (GWa),2050,22.774119582402115
+SSP1,600f,ship fuel hydrogen (GWa),2070,39.288658556720854
+SSP1,600f,ship fuel hydrogen (GWa),2100,81.80811165236517
+SSP1,600f,ship fuel LNG (GWa),2020,0.0
+SSP1,600f,ship fuel LNG (GWa),2030,32.02460179872254
+SSP1,600f,ship fuel LNG (GWa),2050,89.19267682207928
+SSP1,600f,ship fuel LNG (GWa),2070,51.4099618678537
+SSP1,600f,ship fuel LNG (GWa),2100,2.399992496053475
+SSP1,600f,ship fuel ammonia (GWa),2020,0.0
+SSP1,600f,ship fuel ammonia (GWa),2030,0.0
+SSP1,600f,ship fuel ammonia (GWa),2050,0.0
+SSP1,600f,ship fuel ammonia (GWa),2070,0.0
+SSP1,600f,ship fuel ammonia (GWa),2100,0.29329612122278076
+SSP1,600f,ship fuel electricity (GWa),2030,0.0
+SSP1,600f,ship fuel electricity (GWa),2050,31.298473843145672
+SSP1,600f,ship fuel electricity (GWa),2070,84.02214660342675
+SSP1,600f,ship fuel electricity (GWa),2100,45.68364169953279
+SSP1,600f,ship fuel ethanol (GWa),2020,0.0
+SSP1,600f,ship fuel ethanol (GWa),2030,4.517160722022395
+SSP1,600f,ship fuel ethanol (GWa),2050,41.537516500629486
+SSP1,600f,ship fuel ethanol (GWa),2070,119.01555268333101
+SSP1,600f,ship fuel ethanol (GWa),2100,204.65429861170662
+SSP1,600f,ship fuel fuel oil (GWa),2020,0.0
+SSP1,600f,ship fuel fuel oil (GWa),2030,231.89232724308442
+SSP1,600f,ship fuel fuel oil (GWa),2050,137.47666983509032
+SSP1,600f,ship fuel fuel oil (GWa),2070,44.345324869180104
+SSP1,600f,ship fuel fuel oil (GWa),2100,2.188796194841452
+SSP1,600f,ship fuel light oil (GWa),2020,0.0
+SSP1,600f,ship fuel light oil (GWa),2030,16.601243385102965
+SSP1,600f,ship fuel light oil (GWa),2050,0.10331497711666106
+SSP1,600f,ship fuel light oil (GWa),2070,0.0
+SSP1,600f,ship fuel light oil (GWa),2100,0.0
+SSP1,600f,ship fuel methanol (GWa),2020,0.0
+SSP1,600f,ship fuel methanol (GWa),2030,0.2539716593522178
+SSP1,600f,ship fuel methanol (GWa),2050,2.3487089292912957
+SSP1,600f,ship fuel methanol (GWa),2070,-6.799867173683795e-08
+SSP1,600f,ship fuel methanol (GWa),2100,0.0
+SSP1,600f,ship fuel total (GWa),2020,0.0
+SSP1,600f,ship fuel total (GWa),2030,285.28930480828456
+SSP1,600f,ship fuel total (GWa),2050,324.7314804897548
+SSP1,600f,ship fuel total (GWa),2070,338.0816445125137
+SSP1,600f,ship fuel total (GWa),2100,337.0281367757223
+SSP1,600f,trade LNG (EJ),2020,0.0
+SSP1,600f,trade LNG (EJ),2030,10.634596681684176
+SSP1,600f,trade LNG (EJ),2050,4.584652389588576
+SSP1,600f,trade LNG (EJ),2070,0.5991978543632772
+SSP1,600f,trade LNG (EJ),2100,0.6687077771917991
+SSP1,600f,trade coal (EJ),2020,0.0
+SSP1,600f,trade coal (EJ),2030,11.218666939859569
+SSP1,600f,trade coal (EJ),2050,0.44240330915266557
+SSP1,600f,trade coal (EJ),2070,0.00019306815896411508
+SSP1,600f,trade coal (EJ),2100,7.753465547756097e-07
+SSP1,600f,trade crude (EJ),2020,0.0
+SSP1,600f,trade crude (EJ),2030,33.650284789470234
+SSP1,600f,trade crude (EJ),2050,8.751087008371968
+SSP1,600f,trade crude (EJ),2070,0.6672328434979652
+SSP1,600f,trade crude (EJ),2100,0.10292967352594677
+SSP1,600f,trade fuel oil (EJ),2020,0.0
+SSP1,600f,trade fuel oil (EJ),2030,2.5549722816382636
+SSP1,600f,trade fuel oil (EJ),2050,4.388265533600836
+SSP1,600f,trade fuel oil (EJ),2070,4.187714983596494
+SSP1,600f,trade fuel oil (EJ),2100,0.9335607688355426
+SSP1,600f,trade light oil (EJ),2020,0.0
+SSP1,600f,trade light oil (EJ),2030,26.338513403922615
+SSP1,600f,trade light oil (EJ),2050,15.648820294801608
+SSP1,600f,trade light oil (EJ),2070,5.554676727673968
+SSP1,600f,trade light oil (EJ),2100,1.573873227814425
+SSP2,no policy,total CO2 (GtCO2),2020,44.944011860513285
+SSP2,no policy,total CO2 (GtCO2),2030,41.08066173500185
+SSP2,no policy,total CO2 (GtCO2),2050,41.76355115591955
+SSP2,no policy,total CO2 (GtCO2),2070,41.23983551450704
+SSP2,no policy,total CO2 (GtCO2),2100,43.48529848872179
+SSP2,no policy,ship CO2 (MtCO2),2020,618.2846079661339
+SSP2,no policy,ship CO2 (MtCO2),2030,692.232812213949
+SSP2,no policy,ship CO2 (MtCO2),2050,794.140588633907
+SSP2,no policy,ship CO2 (MtCO2),2070,691.314069275019
+SSP2,no policy,ship CO2 (MtCO2),2100,521.6254258682457
+SSP2,no policy,ship fuel hydrogen (GWa),2020,0.0
+SSP2,no policy,ship fuel hydrogen (GWa),2030,0.0
+SSP2,no policy,ship fuel hydrogen (GWa),2050,0.0
+SSP2,no policy,ship fuel hydrogen (GWa),2070,12.874903895539692
+SSP2,no policy,ship fuel hydrogen (GWa),2100,23.963693766078723
+SSP2,no policy,ship fuel LNG (GWa),2020,9.245880307919112
+SSP2,no policy,ship fuel LNG (GWa),2030,33.524348901135504
+SSP2,no policy,ship fuel LNG (GWa),2050,96.02942850363569
+SSP2,no policy,ship fuel LNG (GWa),2070,90.11196688409387
+SSP2,no policy,ship fuel LNG (GWa),2100,21.879180124319696
+SSP2,no policy,ship fuel ammonia (GWa),2020,0.0
+SSP2,no policy,ship fuel ammonia (GWa),2030,0.0
+SSP2,no policy,ship fuel ammonia (GWa),2050,0.0
+SSP2,no policy,ship fuel ammonia (GWa),2070,10.339852447580533
+SSP2,no policy,ship fuel ammonia (GWa),2100,20.043529504346587
+SSP2,no policy,ship fuel electricity (GWa),2030,0.0
+SSP2,no policy,ship fuel electricity (GWa),2050,0.0
+SSP2,no policy,ship fuel electricity (GWa),2070,0.0
+SSP2,no policy,ship fuel electricity (GWa),2100,0.0
+SSP2,no policy,ship fuel ethanol (GWa),2020,0.0
+SSP2,no policy,ship fuel ethanol (GWa),2030,0.25304921788034834
+SSP2,no policy,ship fuel ethanol (GWa),2050,0.0
+SSP2,no policy,ship fuel ethanol (GWa),2070,17.31343819847716
+SSP2,no policy,ship fuel ethanol (GWa),2100,23.780910634274637
+SSP2,no policy,ship fuel fuel oil (GWa),2020,217.94323139532978
+SSP2,no policy,ship fuel fuel oil (GWa),2030,254.11220084401793
+SSP2,no policy,ship fuel fuel oil (GWa),2050,246.44117455919704
+SSP2,no policy,ship fuel fuel oil (GWa),2070,113.44763993983773
+SSP2,no policy,ship fuel fuel oil (GWa),2100,23.06550163529595
+SSP2,no policy,ship fuel light oil (GWa),2020,30.51157444399237
+SSP2,no policy,ship fuel light oil (GWa),2030,17.249476968310614
+SSP2,no policy,ship fuel light oil (GWa),2050,1.3245911124788656
+SSP2,no policy,ship fuel light oil (GWa),2070,45.642764467343675
+SSP2,no policy,ship fuel light oil (GWa),2100,0.0
+SSP2,no policy,ship fuel methanol (GWa),2020,0.0
+SSP2,no policy,ship fuel methanol (GWa),2030,0.25304921788034834
+SSP2,no policy,ship fuel methanol (GWa),2050,17.75045479685971
+SSP2,no policy,ship fuel methanol (GWa),2070,78.69675175917382
+SSP2,no policy,ship fuel methanol (GWa),2100,236.04430951086667
+SSP2,no policy,ship fuel total (GWa),2020,257.70068614724124
+SSP2,no policy,ship fuel total (GWa),2030,305.39212514922474
+SSP2,no policy,ship fuel total (GWa),2050,361.5456489721713
+SSP2,no policy,ship fuel total (GWa),2070,368.42731759204645
+SSP2,no policy,ship fuel total (GWa),2100,348.7771251751823
+SSP2,no policy,trade LNG (EJ),2020,11.686038979955063
+SSP2,no policy,trade LNG (EJ),2030,9.910221668546733
+SSP2,no policy,trade LNG (EJ),2050,4.820043383191822
+SSP2,no policy,trade LNG (EJ),2070,3.035409696466494
+SSP2,no policy,trade LNG (EJ),2100,6.071594709930003
+SSP2,no policy,trade coal (EJ),2020,22.385073022684864
+SSP2,no policy,trade coal (EJ),2030,11.236308842521114
+SSP2,no policy,trade coal (EJ),2050,0.1299726442225492
+SSP2,no policy,trade coal (EJ),2070,0.12786327344171555
+SSP2,no policy,trade coal (EJ),2100,0.07495479387280697
+SSP2,no policy,trade crude (EJ),2020,42.30249003931063
+SSP2,no policy,trade crude (EJ),2030,40.855814668459466
+SSP2,no policy,trade crude (EJ),2050,24.225011840019402
+SSP2,no policy,trade crude (EJ),2070,6.73790900531578
+SSP2,no policy,trade crude (EJ),2100,0.8096996117142813
+SSP2,no policy,trade fuel oil (EJ),2020,3.9080343141795884
+SSP2,no policy,trade fuel oil (EJ),2030,1.988107762006774
+SSP2,no policy,trade fuel oil (EJ),2050,3.868422279563931
+SSP2,no policy,trade fuel oil (EJ),2070,3.9630219084036464
+SSP2,no policy,trade fuel oil (EJ),2100,8.223849434736305
+SSP2,no policy,trade light oil (EJ),2020,17.86100780655036
+SSP2,no policy,trade light oil (EJ),2030,29.173476788392556
+SSP2,no policy,trade light oil (EJ),2050,55.09063876375544
+SSP2,no policy,trade light oil (EJ),2070,47.62096683704446
+SSP2,no policy,trade light oil (EJ),2100,53.294986060443186
+SSP2,1000f,total CO2 (GtCO2),2030,37.00406184806283
+SSP2,1000f,total CO2 (GtCO2),2050,16.381356309272622
+SSP2,1000f,total CO2 (GtCO2),2070,-4.47192016815538
+SSP2,1000f,total CO2 (GtCO2),2100,-19.16860689671783
+SSP2,1000f,ship CO2 (MtCO2),2030,653.7751322397454
+SSP2,1000f,ship CO2 (MtCO2),2050,608.8460320328622
+SSP2,1000f,ship CO2 (MtCO2),2070,284.6076507452031
+SSP2,1000f,ship CO2 (MtCO2),2100,9.721738107876458
+SSP2,1000f,ship fuel hydrogen (GWa),2020,0.0
+SSP2,1000f,ship fuel hydrogen (GWa),2030,0.0
+SSP2,1000f,ship fuel hydrogen (GWa),2050,9.490853074147125
+SSP2,1000f,ship fuel hydrogen (GWa),2070,32.9850382626023
+SSP2,1000f,ship fuel hydrogen (GWa),2100,84.7185719632252
+SSP2,1000f,ship fuel LNG (GWa),2020,0.0
+SSP2,1000f,ship fuel LNG (GWa),2030,32.02460179868945
+SSP2,1000f,ship fuel LNG (GWa),2050,101.82023804626701
+SSP2,1000f,ship fuel LNG (GWa),2070,72.78415011115135
+SSP2,1000f,ship fuel LNG (GWa),2100,6.13746912975242
+SSP2,1000f,ship fuel ammonia (GWa),2020,0.0
+SSP2,1000f,ship fuel ammonia (GWa),2030,0.0
+SSP2,1000f,ship fuel ammonia (GWa),2050,0.0
+SSP2,1000f,ship fuel ammonia (GWa),2070,0.0
+SSP2,1000f,ship fuel ammonia (GWa),2100,1.2929122034575196
+SSP2,1000f,ship fuel electricity (GWa),2030,0.0
+SSP2,1000f,ship fuel electricity (GWa),2050,6.512156890252056
+SSP2,1000f,ship fuel electricity (GWa),2070,79.84186493777246
+SSP2,1000f,ship fuel electricity (GWa),2100,44.61080069135652
+SSP2,1000f,ship fuel ethanol (GWa),2020,0.0
+SSP2,1000f,ship fuel ethanol (GWa),2030,0.25304921788034834
+SSP2,1000f,ship fuel ethanol (GWa),2050,20.90269932933273
+SSP2,1000f,ship fuel ethanol (GWa),2070,78.15213167772679
+SSP2,1000f,ship fuel ethanol (GWa),2100,213.66021998034367
+SSP2,1000f,ship fuel fuel oil (GWa),2020,0.0
+SSP2,1000f,ship fuel fuel oil (GWa),2030,240.3883089369032
+SSP2,1000f,ship fuel fuel oil (GWa),2050,177.1235320551615
+SSP2,1000f,ship fuel fuel oil (GWa),2070,66.47934885036035
+SSP2,1000f,ship fuel fuel oil (GWa),2100,2.8793110160711977
+SSP2,1000f,ship fuel light oil (GWa),2020,0.0
+SSP2,1000f,ship fuel light oil (GWa),2030,16.231740918584094
+SSP2,1000f,ship fuel light oil (GWa),2050,2.6345207406964817
+SSP2,1000f,ship fuel light oil (GWa),2070,0.5393511812557236
+SSP2,1000f,ship fuel light oil (GWa),2100,0.0
+SSP2,1000f,ship fuel methanol (GWa),2020,0.0
+SSP2,1000f,ship fuel methanol (GWa),2030,0.25304921788034834
+SSP2,1000f,ship fuel methanol (GWa),2050,3.096901092493597
+SSP2,1000f,ship fuel methanol (GWa),2070,0.5393511812557236
+SSP2,1000f,ship fuel methanol (GWa),2100,0.0
+SSP2,1000f,ship fuel total (GWa),2020,0.0
+SSP2,1000f,ship fuel total (GWa),2030,289.15075008993745
+SSP2,1000f,ship fuel total (GWa),2050,321.5809012283505
+SSP2,1000f,ship fuel total (GWa),2070,331.3212362021247
+SSP2,1000f,ship fuel total (GWa),2100,353.2992849842065
+SSP2,1000f,trade LNG (EJ),2020,0.0
+SSP2,1000f,trade LNG (EJ),2030,11.396182765912185
+SSP2,1000f,trade LNG (EJ),2050,4.473854510611253
+SSP2,1000f,trade LNG (EJ),2070,2.3709833327070933
+SSP2,1000f,trade LNG (EJ),2100,0.6441224915529548
+SSP2,1000f,trade coal (EJ),2020,0.0
+SSP2,1000f,trade coal (EJ),2030,11.450749537228406
+SSP2,1000f,trade coal (EJ),2050,0.2539487115638005
+SSP2,1000f,trade coal (EJ),2070,0.004616388116447575
+SSP2,1000f,trade coal (EJ),2100,1.4758483999537928e-08
+SSP2,1000f,trade crude (EJ),2020,0.0
+SSP2,1000f,trade crude (EJ),2030,36.58254422030807
+SSP2,1000f,trade crude (EJ),2050,10.588984179303175
+SSP2,1000f,trade crude (EJ),2070,1.384325434333643
+SSP2,1000f,trade crude (EJ),2100,0.16153641710485464
+SSP2,1000f,trade fuel oil (EJ),2020,0.0
+SSP2,1000f,trade fuel oil (EJ),2030,2.7305572465805232
+SSP2,1000f,trade fuel oil (EJ),2050,5.210596536485657
+SSP2,1000f,trade fuel oil (EJ),2070,5.627269230761317
+SSP2,1000f,trade fuel oil (EJ),2100,1.509694242103568
+SSP2,1000f,trade light oil (EJ),2020,0.0
+SSP2,1000f,trade light oil (EJ),2030,29.648416843861224
+SSP2,1000f,trade light oil (EJ),2050,24.445461417145548
+SSP2,1000f,trade light oil (EJ),2070,10.655194127807558
+SSP2,1000f,trade light oil (EJ),2100,1.9068673443755333
+SSP2,600f,total CO2 (GtCO2),2030,35.54109873553451
+SSP2,600f,total CO2 (GtCO2),2050,11.136624381424651
+SSP2,600f,total CO2 (GtCO2),2070,-7.3623500283506615
+SSP2,600f,total CO2 (GtCO2),2100,-19.86877517621784
+SSP2,600f,ship CO2 (MtCO2),2030,626.8882969410765
+SSP2,600f,ship CO2 (MtCO2),2050,465.8133194954113
+SSP2,600f,ship CO2 (MtCO2),2070,176.73735436862555
+SSP2,600f,ship CO2 (MtCO2),2100,3.945734210960016
+SSP2,600f,ship fuel hydrogen (GWa),2020,0.0
+SSP2,600f,ship fuel hydrogen (GWa),2030,0.0
+SSP2,600f,ship fuel hydrogen (GWa),2050,23.256937527543077
+SSP2,600f,ship fuel hydrogen (GWa),2070,38.107599407542686
+SSP2,600f,ship fuel hydrogen (GWa),2100,85.23300094732262
+SSP2,600f,ship fuel LNG (GWa),2020,0.0
+SSP2,600f,ship fuel LNG (GWa),2030,32.02460179868945
+SSP2,600f,ship fuel LNG (GWa),2050,87.07364631122374
+SSP2,600f,ship fuel LNG (GWa),2070,48.7084505334837
+SSP2,600f,ship fuel LNG (GWa),2100,2.7664599945451664
+SSP2,600f,ship fuel ammonia (GWa),2020,0.0
+SSP2,600f,ship fuel ammonia (GWa),2030,0.0
+SSP2,600f,ship fuel ammonia (GWa),2050,0.0
+SSP2,600f,ship fuel ammonia (GWa),2070,0.0
+SSP2,600f,ship fuel ammonia (GWa),2100,0.5797564983993311
+SSP2,600f,ship fuel electricity (GWa),2030,0.0
+SSP2,600f,ship fuel electricity (GWa),2050,27.58801967923979
+SSP2,600f,ship fuel electricity (GWa),2070,78.41199942897825
+SSP2,600f,ship fuel electricity (GWa),2100,45.08770113006082
+SSP2,600f,ship fuel ethanol (GWa),2020,0.0
+SSP2,600f,ship fuel ethanol (GWa),2030,4.0753472351595725
+SSP2,600f,ship fuel ethanol (GWa),2050,41.16328734492755
+SSP2,600f,ship fuel ethanol (GWa),2070,118.44544535893272
+SSP2,600f,ship fuel ethanol (GWa),2100,214.79599154967536
+SSP2,600f,ship fuel fuel oil (GWa),2020,0.0
+SSP2,600f,ship fuel fuel oil (GWa),2030,229.29360569864534
+SSP2,600f,ship fuel fuel oil (GWa),2050,132.90201003832942
+SSP2,600f,ship fuel fuel oil (GWa),2070,41.8576507508871
+SSP2,600f,ship fuel fuel oil (GWa),2100,2.0611607642955074
+SSP2,600f,ship fuel light oil (GWa),2020,0.0
+SSP2,600f,ship fuel light oil (GWa),2030,16.303380205696996
+SSP2,600f,ship fuel light oil (GWa),2050,0.10851362754376996
+SSP2,600f,ship fuel light oil (GWa),2070,0.0
+SSP2,600f,ship fuel light oil (GWa),2100,0.0
+SSP2,600f,ship fuel methanol (GWa),2020,0.0
+SSP2,600f,ship fuel methanol (GWa),2030,0.25304921788034834
+SSP2,600f,ship fuel methanol (GWa),2050,1.404123426356011
+SSP2,600f,ship fuel methanol (GWa),2070,0.0
+SSP2,600f,ship fuel methanol (GWa),2100,0.0
+SSP2,600f,ship fuel total (GWa),2020,0.0
+SSP2,600f,ship fuel total (GWa),2030,281.9499841560717
+SSP2,600f,ship fuel total (GWa),2050,313.4965379551633
+SSP2,600f,ship fuel total (GWa),2070,325.53114547982443
+SSP2,600f,ship fuel total (GWa),2100,350.5240708842988
+SSP2,600f,trade LNG (EJ),2020,0.0
+SSP2,600f,trade LNG (EJ),2030,10.634100074189874
+SSP2,600f,trade LNG (EJ),2050,4.593601870724816
+SSP2,600f,trade LNG (EJ),2070,0.5855989331586556
+SSP2,600f,trade LNG (EJ),2100,0.6910363935295895
+SSP2,600f,trade coal (EJ),2020,0.0
+SSP2,600f,trade coal (EJ),2030,11.227191348520057
+SSP2,600f,trade coal (EJ),2050,0.4510176929838607
+SSP2,600f,trade coal (EJ),2070,0.00019284111661040172
+SSP2,600f,trade coal (EJ),2100,9.911396880612186e-07
+SSP2,600f,trade crude (EJ),2020,0.0
+SSP2,600f,trade crude (EJ),2030,33.55711763647186
+SSP2,600f,trade crude (EJ),2050,8.88585897051186
+SSP2,600f,trade crude (EJ),2070,0.7465549633335354
+SSP2,600f,trade crude (EJ),2100,0.12943511566864485
+SSP2,600f,trade fuel oil (EJ),2020,0.0
+SSP2,600f,trade fuel oil (EJ),2030,2.5147562949134854
+SSP2,600f,trade fuel oil (EJ),2050,4.3238608732742865
+SSP2,600f,trade fuel oil (EJ),2070,4.148746424912093
+SSP2,600f,trade fuel oil (EJ),2100,0.9182589392443437
+SSP2,600f,trade light oil (EJ),2020,0.0
+SSP2,600f,trade light oil (EJ),2030,26.374332225024332
+SSP2,600f,trade light oil (EJ),2050,15.576302113904202
+SSP2,600f,trade light oil (EJ),2070,5.534675247059595
+SSP2,600f,trade light oil (EJ),2100,1.5465055483482935
+SSP3,no policy,total CO2 (GtCO2),2020,44.9440322433528
+SSP3,no policy,total CO2 (GtCO2),2030,41.01557610824755
+SSP3,no policy,total CO2 (GtCO2),2050,41.575289364728405
+SSP3,no policy,total CO2 (GtCO2),2070,40.9622139549493
+SSP3,no policy,total CO2 (GtCO2),2100,42.798227666977546
+SSP3,no policy,ship CO2 (MtCO2),2020,618.3046074558054
+SSP3,no policy,ship CO2 (MtCO2),2030,670.4475438942067
+SSP3,no policy,ship CO2 (MtCO2),2050,696.774817796927
+SSP3,no policy,ship CO2 (MtCO2),2070,605.7914435036732
+SSP3,no policy,ship CO2 (MtCO2),2100,434.200378407916
+SSP3,no policy,ship fuel hydrogen (GWa),2020,0.0
+SSP3,no policy,ship fuel hydrogen (GWa),2030,0.0
+SSP3,no policy,ship fuel hydrogen (GWa),2050,0.0
+SSP3,no policy,ship fuel hydrogen (GWa),2070,1.1070760177961128
+SSP3,no policy,ship fuel hydrogen (GWa),2100,8.824482200489543
+SSP3,no policy,ship fuel LNG (GWa),2020,9.245880307919114
+SSP3,no policy,ship fuel LNG (GWa),2030,32.971147049756226
+SSP3,no policy,ship fuel LNG (GWa),2050,92.49970556324627
+SSP3,no policy,ship fuel LNG (GWa),2070,102.52873051903838
+SSP3,no policy,ship fuel LNG (GWa),2100,24.05184356342264
+SSP3,no policy,ship fuel ammonia (GWa),2020,0.0
+SSP3,no policy,ship fuel ammonia (GWa),2030,0.0
+SSP3,no policy,ship fuel ammonia (GWa),2050,0.0
+SSP3,no policy,ship fuel ammonia (GWa),2070,2.4218260397773483
+SSP3,no policy,ship fuel ammonia (GWa),2100,7.965441087858067
+SSP3,no policy,ship fuel electricity (GWa),2030,0.0
+SSP3,no policy,ship fuel electricity (GWa),2050,0.0
+SSP3,no policy,ship fuel electricity (GWa),2070,0.0
+SSP3,no policy,ship fuel electricity (GWa),2100,0.0
+SSP3,no policy,ship fuel ethanol (GWa),2020,0.0
+SSP3,no policy,ship fuel ethanol (GWa),2030,0.15115708696756336
+SSP3,no policy,ship fuel ethanol (GWa),2050,0.0
+SSP3,no policy,ship fuel ethanol (GWa),2070,3.1261266194203694
+SSP3,no policy,ship fuel ethanol (GWa),2100,10.465783401354845
+SSP3,no policy,ship fuel fuel oil (GWa),2020,217.92162996569945
+SSP3,no policy,ship fuel fuel oil (GWa),2030,245.9793053539388
+SSP3,no policy,ship fuel fuel oil (GWa),2050,218.83835793250225
+SSP3,no policy,ship fuel fuel oil (GWa),2070,96.50132860431742
+SSP3,no policy,ship fuel fuel oil (GWa),2100,18.304129703876583
+SSP3,no policy,ship fuel light oil (GWa),2020,30.542983884528116
+SSP3,no policy,ship fuel light oil (GWa),2030,16.804343941352055
+SSP3,no policy,ship fuel light oil (GWa),2050,0.273078902791553
+SSP3,no policy,ship fuel light oil (GWa),2070,36.02418386948
+SSP3,no policy,ship fuel light oil (GWa),2100,0.0
+SSP3,no policy,ship fuel methanol (GWa),2020,0.0
+SSP3,no policy,ship fuel methanol (GWa),2030,0.25304921788034834
+SSP3,no policy,ship fuel methanol (GWa),2050,7.098507666312045
+SSP3,no policy,ship fuel methanol (GWa),2070,56.930400708714664
+SSP3,no policy,ship fuel methanol (GWa),2100,191.8584681300241
+SSP3,no policy,ship fuel total (GWa),2020,257.7104941581467
+SSP3,no policy,ship fuel total (GWa),2030,296.159002649895
+SSP3,no policy,ship fuel total (GWa),2050,318.7096500648521
+SSP3,no policy,ship fuel total (GWa),2070,298.6396723785443
+SSP3,no policy,ship fuel total (GWa),2100,261.4701480870258
+SSP3,no policy,trade LNG (EJ),2020,11.686038979955063
+SSP3,no policy,trade LNG (EJ),2030,9.985824016335064
+SSP3,no policy,trade LNG (EJ),2050,4.865309301505844
+SSP3,no policy,trade LNG (EJ),2070,5.123821161900732
+SSP3,no policy,trade LNG (EJ),2100,5.24583675356992
+SSP3,no policy,trade coal (EJ),2020,22.385079565785524
+SSP3,no policy,trade coal (EJ),2030,11.25752244857319
+SSP3,no policy,trade coal (EJ),2050,0.13309029040642145
+SSP3,no policy,trade coal (EJ),2070,0.13309029040642145
+SSP3,no policy,trade coal (EJ),2100,0.07498260567109291
+SSP3,no policy,trade crude (EJ),2020,42.26086405211573
+SSP3,no policy,trade crude (EJ),2030,40.90135927813435
+SSP3,no policy,trade crude (EJ),2050,24.449923341972895
+SSP3,no policy,trade crude (EJ),2070,6.801268354751576
+SSP3,no policy,trade crude (EJ),2100,0.9593916928770514
+SSP3,no policy,trade fuel oil (EJ),2020,3.895627470541904
+SSP3,no policy,trade fuel oil (EJ),2030,1.896373473868291
+SSP3,no policy,trade fuel oil (EJ),2050,3.48316582519489
+SSP3,no policy,trade fuel oil (EJ),2070,3.859185705704243
+SSP3,no policy,trade fuel oil (EJ),2100,7.913122310325334
+SSP3,no policy,trade light oil (EJ),2020,17.886594167641796
+SSP3,no policy,trade light oil (EJ),2030,29.168484189951055
+SSP3,no policy,trade light oil (EJ),2050,54.953110885644044
+SSP3,no policy,trade light oil (EJ),2070,47.45157892796174
+SSP3,no policy,trade light oil (EJ),2100,53.087362584311514
+SSP3,1000f,total CO2 (GtCO2),2030,36.96254290293903
+SSP3,1000f,total CO2 (GtCO2),2050,16.250420514186214
+SSP3,1000f,total CO2 (GtCO2),2070,-4.551566537318071
+SSP3,1000f,total CO2 (GtCO2),2100,-19.208532860533587
+SSP3,1000f,ship CO2 (MtCO2),2030,624.972746927903
+SSP3,1000f,ship CO2 (MtCO2),2050,548.8997949455311
+SSP3,1000f,ship CO2 (MtCO2),2070,244.27834906314743
+SSP3,1000f,ship CO2 (MtCO2),2100,5.865880404193316
+SSP3,1000f,ship fuel hydrogen (GWa),2020,0.0
+SSP3,1000f,ship fuel hydrogen (GWa),2030,0.0
+SSP3,1000f,ship fuel hydrogen (GWa),2050,8.128986195027098
+SSP3,1000f,ship fuel hydrogen (GWa),2070,25.3460814530428
+SSP3,1000f,ship fuel hydrogen (GWa),2100,64.6992504680438
+SSP3,1000f,ship fuel LNG (GWa),2020,0.0
+SSP3,1000f,ship fuel LNG (GWa),2030,31.511572212811732
+SSP3,1000f,ship fuel LNG (GWa),2050,97.65801301781515
+SSP3,1000f,ship fuel LNG (GWa),2070,66.76535363630609
+SSP3,1000f,ship fuel LNG (GWa),2100,3.7681005567807015
+SSP3,1000f,ship fuel ammonia (GWa),2020,0.0
+SSP3,1000f,ship fuel ammonia (GWa),2030,0.0
+SSP3,1000f,ship fuel ammonia (GWa),2050,0.0
+SSP3,1000f,ship fuel ammonia (GWa),2070,0.0
+SSP3,1000f,ship fuel ammonia (GWa),2100,0.0
+SSP3,1000f,ship fuel electricity (GWa),2030,0.0
+SSP3,1000f,ship fuel electricity (GWa),2050,3.2242240624614396
+SSP3,1000f,ship fuel electricity (GWa),2070,58.18868992073859
+SSP3,1000f,ship fuel electricity (GWa),2100,26.095533461834734
+SSP3,1000f,ship fuel ethanol (GWa),2020,0.0
+SSP3,1000f,ship fuel ethanol (GWa),2030,0.25304921788034834
+SSP3,1000f,ship fuel ethanol (GWa),2050,10.648684177054724
+SSP3,1000f,ship fuel ethanol (GWa),2070,54.53802138007376
+SSP3,1000f,ship fuel ethanol (GWa),2100,166.115674269574
+SSP3,1000f,ship fuel fuel oil (GWa),2020,0.0
+SSP3,1000f,ship fuel fuel oil (GWa),2030,230.0810314049051
+SSP3,1000f,ship fuel fuel oil (GWa),2050,157.5022996465671
+SSP3,1000f,ship fuel fuel oil (GWa),2070,55.23514907420638
+SSP3,1000f,ship fuel fuel oil (GWa),2100,2.039454376141339
+SSP3,1000f,ship fuel light oil (GWa),2020,0.0
+SSP3,1000f,ship fuel light oil (GWa),2030,15.11342578886007
+SSP3,1000f,ship fuel light oil (GWa),2050,2.16879219093392
+SSP3,1000f,ship fuel light oil (GWa),2070,0.0
+SSP3,1000f,ship fuel light oil (GWa),2100,0.0
+SSP3,1000f,ship fuel methanol (GWa),2020,0.0
+SSP3,1000f,ship fuel methanol (GWa),2030,0.13957034286547634
+SSP3,1000f,ship fuel methanol (GWa),2050,1.2455830950767297
+SSP3,1000f,ship fuel methanol (GWa),2070,0.0
+SSP3,1000f,ship fuel methanol (GWa),2100,0.0
+SSP3,1000f,ship fuel total (GWa),2020,0.0
+SSP3,1000f,ship fuel total (GWa),2030,277.09864896732273
+SSP3,1000f,ship fuel total (GWa),2050,280.57658238493616
+SSP3,1000f,ship fuel total (GWa),2070,260.0732954643676
+SSP3,1000f,ship fuel total (GWa),2100,262.71801313237455
+SSP3,1000f,trade LNG (EJ),2020,0.0
+SSP3,1000f,trade LNG (EJ),2030,11.042750957069599
+SSP3,1000f,trade LNG (EJ),2050,4.702910958125883
+SSP3,1000f,trade LNG (EJ),2070,2.800117572687318
+SSP3,1000f,trade LNG (EJ),2100,0.6304959683546855
+SSP3,1000f,trade coal (EJ),2020,0.0
+SSP3,1000f,trade coal (EJ),2030,11.463063245054833
+SSP3,1000f,trade coal (EJ),2050,0.257303853264168
+SSP3,1000f,trade coal (EJ),2070,0.004472195248356779
+SSP3,1000f,trade coal (EJ),2100,4.995878889253331e-08
+SSP3,1000f,trade crude (EJ),2020,0.0
+SSP3,1000f,trade crude (EJ),2030,36.61573864910369
+SSP3,1000f,trade crude (EJ),2050,10.29914324772024
+SSP3,1000f,trade crude (EJ),2070,1.1348028274451871
+SSP3,1000f,trade crude (EJ),2100,0.1700393921111656
+SSP3,1000f,trade fuel oil (EJ),2020,0.0
+SSP3,1000f,trade fuel oil (EJ),2030,2.7206930222745402
+SSP3,1000f,trade fuel oil (EJ),2050,5.06066007180663
+SSP3,1000f,trade fuel oil (EJ),2070,5.716806839016196
+SSP3,1000f,trade fuel oil (EJ),2100,1.4704686494143318
+SSP3,1000f,trade light oil (EJ),2020,0.0
+SSP3,1000f,trade light oil (EJ),2030,29.522501152300745
+SSP3,1000f,trade light oil (EJ),2050,24.51974248450174
+SSP3,1000f,trade light oil (EJ),2070,10.770148793781107
+SSP3,1000f,trade light oil (EJ),2100,2.031001092366068
+SSP3,600f,total CO2 (GtCO2),2030,35.49474077132635
+SSP3,600f,total CO2 (GtCO2),2050,11.045224943886591
+SSP3,600f,total CO2 (GtCO2),2070,-7.442460407137498
+SSP3,600f,total CO2 (GtCO2),2100,-19.908153907635253
+SSP3,600f,ship CO2 (MtCO2),2030,606.4023036587637
+SSP3,600f,ship CO2 (MtCO2),2050,441.7152631505875
+SSP3,600f,ship CO2 (MtCO2),2070,150.4503242949293
+SSP3,600f,ship CO2 (MtCO2),2100,3.387740723452458
+SSP3,600f,ship fuel hydrogen (GWa),2020,0.0
+SSP3,600f,ship fuel hydrogen (GWa),2030,0.0
+SSP3,600f,ship fuel hydrogen (GWa),2050,17.52516399946831
+SSP3,600f,ship fuel hydrogen (GWa),2070,31.181017907594235
+SSP3,600f,ship fuel hydrogen (GWa),2100,67.57721324373298
+SSP3,600f,ship fuel LNG (GWa),2020,0.0
+SSP3,600f,ship fuel LNG (GWa),2030,32.09152180511593
+SSP3,600f,ship fuel LNG (GWa),2050,85.50843825008378
+SSP3,600f,ship fuel LNG (GWa),2070,38.69932581616809
+SSP3,600f,ship fuel LNG (GWa),2100,1.9991322021001616
+SSP3,600f,ship fuel ammonia (GWa),2020,0.0
+SSP3,600f,ship fuel ammonia (GWa),2030,0.0
+SSP3,600f,ship fuel ammonia (GWa),2050,0.0
+SSP3,600f,ship fuel ammonia (GWa),2070,0.0
+SSP3,600f,ship fuel ammonia (GWa),2100,0.0
+SSP3,600f,ship fuel electricity (GWa),2030,0.0
+SSP3,600f,ship fuel electricity (GWa),2050,18.445680102274743
+SSP3,600f,ship fuel electricity (GWa),2070,56.523678189336955
+SSP3,600f,ship fuel electricity (GWa),2100,25.824429456918136
+SSP3,600f,ship fuel ethanol (GWa),2020,0.0
+SSP3,600f,ship fuel ethanol (GWa),2030,1.2373686743295655
+SSP3,600f,ship fuel ethanol (GWa),2050,25.364387899929383
+SSP3,600f,ship fuel ethanol (GWa),2070,92.48224372276142
+SSP3,600f,ship fuel ethanol (GWa),2100,163.44264771461397
+SSP3,600f,ship fuel fuel oil (GWa),2020,0.0
+SSP3,600f,ship fuel fuel oil (GWa),2030,221.96159753410424
+SSP3,600f,ship fuel fuel oil (GWa),2050,124.37443692046531
+SSP3,600f,ship fuel fuel oil (GWa),2070,37.22040473049837
+SSP3,600f,ship fuel fuel oil (GWa),2100,2.0394543761413386
+SSP3,600f,ship fuel light oil (GWa),2020,0.0
+SSP3,600f,ship fuel light oil (GWa),2030,15.11342578886007
+SSP3,600f,ship fuel light oil (GWa),2050,0.17566036263663518
+SSP3,600f,ship fuel light oil (GWa),2070,0.0
+SSP3,600f,ship fuel light oil (GWa),2100,0.0
+SSP3,600f,ship fuel methanol (GWa),2020,0.0
+SSP3,600f,ship fuel methanol (GWa),2030,0.24226865552038887
+SSP3,600f,ship fuel methanol (GWa),2050,1.040384096970122
+SSP3,600f,ship fuel methanol (GWa),2070,0.049053786367083574
+SSP3,600f,ship fuel methanol (GWa),2100,0.0
+SSP3,600f,ship fuel total (GWa),2020,0.0
+SSP3,600f,ship fuel total (GWa),2030,270.6461824579302
+SSP3,600f,ship fuel total (GWa),2050,272.4341516318283
+SSP3,600f,ship fuel total (GWa),2070,256.1557241527262
+SSP3,600f,ship fuel total (GWa),2100,260.8828769935066
+SSP3,600f,trade LNG (EJ),2020,0.0
+SSP3,600f,trade LNG (EJ),2030,10.634100074189874
+SSP3,600f,trade LNG (EJ),2050,4.565309725349742
+SSP3,600f,trade LNG (EJ),2070,0.5457987450032026
+SSP3,600f,trade LNG (EJ),2100,0.6431918010167089
+SSP3,600f,trade coal (EJ),2020,0.0
+SSP3,600f,trade coal (EJ),2030,11.328091444015195
+SSP3,600f,trade coal (EJ),2050,0.4263572975594121
+SSP3,600f,trade coal (EJ),2070,0.000193113902623441
+SSP3,600f,trade coal (EJ),2100,1.172133776004807e-06
+SSP3,600f,trade crude (EJ),2020,0.0
+SSP3,600f,trade crude (EJ),2030,33.60547105751671
+SSP3,600f,trade crude (EJ),2050,8.932164387608026
+SSP3,600f,trade crude (EJ),2070,1.1539563485907574
+SSP3,600f,trade crude (EJ),2100,0.15605308951983188
+SSP3,600f,trade fuel oil (EJ),2020,0.0
+SSP3,600f,trade fuel oil (EJ),2030,2.4995304032748504
+SSP3,600f,trade fuel oil (EJ),2050,4.227482641862778
+SSP3,600f,trade fuel oil (EJ),2070,4.108598624128302
+SSP3,600f,trade fuel oil (EJ),2100,0.8948590070091215
+SSP3,600f,trade light oil (EJ),2020,0.0
+SSP3,600f,trade light oil (EJ),2030,26.330632019735734
+SSP3,600f,trade light oil (EJ),2050,15.54638537491606
+SSP3,600f,trade light oil (EJ),2070,5.30023114271051
+SSP3,600f,trade light oil (EJ),2100,1.4589014156386337
