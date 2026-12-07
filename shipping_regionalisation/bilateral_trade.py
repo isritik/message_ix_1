@@ -9,17 +9,17 @@ growth limits, export limits, emissions). Only where the fuel goes changes:
   - *_exp delivers to its own region (level "export") instead of R12_GLB
   - one route technology per exporter and importer region moves the fuel
     from the exporter's "export" level to the importer's "import" level; it
-    keeps the pool's trade cost and trade emissions
+    keeps the pool's trade cost, but not its CO2_trade proxy (ship emissions
+    come from the ship fuel)
   - *_imp takes the fuel from its own region instead of R12_GLB
 
 Shipping: each route needs shipping energy in proportion to its sea distance,
     shipping per unit traded = k x distance(origin, destination)
 with one k per ship type, set so that the 2020 route flows need the same
 shipping energy as before (MariTEAM 2020 calibration is kept). The 2020 route
-flows are not observed in MESSAGE, so they are estimated with a doubly
-constrained gravity model: MESSAGE's 2020 exports and imports as the totals,
-distance^b as the pattern, b = distance coefficient of Diogo's gravity
-regression for that ship type. Shipping is fuelled in the exporting region.
+flows start from the BACI 2020 pattern (gravity distance^b where BACI shows
+nothing), scaled to MESSAGE's 2020 exports and imports, and each route carries
+at least 95% of that flow in 2020. Shipping is fuelled in the exporting region.
 """
 
 from pathlib import Path
@@ -89,7 +89,7 @@ def gravity_flows(exports, imports, distance, b, observed=None, iterations=200):
 BACI = Path(__file__).parent / "data" / "baci_energy_trade.csv"  # written by baci_energy.py
 BACI_FUEL = {"crudeoil": "crudeoil", "lightoil": "oil products", "fueloil": "oil products", "LNG": "LNG",
              "coal": "coal"}  # BACI cannot split light and heavy products at HS6
-TOLERANCE_2020 = 0.05  # 2020 route flows held within +-5% of the calibrated pattern
+TOLERANCE_2020 = 0.05  # 2020 route flows at least 95% of the calibrated pattern
 
 
 def observed_flows(fuel):
@@ -141,6 +141,9 @@ def bilateralise(scen, base):
         t_out = scen.par("output", filters={"technology": [trd]})
         t_cost = scen.par("var_cost", filters={"technology": [trd]})
         t_rel = scen.par("relation_activity", filters={"technology": [trd]})
+        # CO2_trade was the pool's flat proxy for ship emissions; routes now burn
+        # real ship fuel (CO2_shipping), so the proxy is not copied
+        t_rel = t_rel[t_rel["relation"] != "CO2_trade"]
         for par in ["input", "output", "var_cost", "relation_activity", "capacity_factor", "historical_activity"]:
             df = scen.par(par, filters={"technology": [trd]})
             if len(df):
