@@ -6,7 +6,7 @@
 Primary energy (direct equivalent) per region = domestic extraction + imports - exports
 for coal, oil and gas; land-use biomass + net biomass/ethanol trade; electricity from
 nuclear, hydro/geothermal, solar and wind. Ship fuel = activity of each bunker
-technology by region (fuel input, GWa).
+technology by region (fuel input). All energy in EJ, 2025-2100.
 """
 
 import sys
@@ -23,10 +23,14 @@ HERE = Path(__file__).parent
 DATA = HERE / "data" / "plot_data.csv"
 OUT = HERE / "plots"
 MODEL = "MESSAGEix Materials R12"
-YEARS = [2020, 2025, 2030, 2035, 2040, 2045, 2050, 2055, 2060, 2070, 2080, 2090, 2100]
+YEARS = [2025, 2030, 2035, 2040, 2045, 2050, 2055, 2060, 2070, 2080, 2090, 2100]
 REGIONS = ["R12_AFR", "R12_CHN", "R12_EEU", "R12_FSU", "R12_LAM", "R12_MEA",
            "R12_NAM", "R12_PAO", "R12_PAS", "R12_RCPA", "R12_SAS", "R12_WEU"]
 SSPS = ["SSP1", "SSP2", "SSP3"]
+NAMES = {"R12_AFR": "Sub-Saharan Africa", "R12_CHN": "China", "R12_EEU": "Eastern Europe", "R12_FSU": "Former Soviet Union",
+         "R12_LAM": "Latin America", "R12_MEA": "Middle East & N. Africa", "R12_NAM": "North America",
+         "R12_PAO": "Pacific OECD", "R12_PAS": "Other Pacific Asia", "R12_RCPA": "Other centrally planned Asia",
+         "R12_SAS": "South Asia", "R12_WEU": "Western Europe"}
 POLICIES = ["no policy", "1000f", "600f"]
 EJ = 0.031536
 
@@ -35,10 +39,14 @@ PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6
 INK, QUIET, GRID = "#191919", "#666666", "#e6e6e6"
 
 PE = ["Coal", "Oil", "Gas", "Biomass", "Nuclear", "Hydro & geothermal", "Solar", "Wind"]
-PE_COLOR = dict(zip(PE, ["#666666" if False else c for c in PALETTE]))
+# energy colours by convention (fossil dark/brown, renewables by resource), checked for neighbours apart
+PE_COLOR = {"Coal": "#3d3d3d", "Oil": "#8c5a3c", "Gas": "#f2a600", "Biomass": "#4f9a3a",
+            "Nuclear": "#8e6bd6", "Hydro & geothermal": "#1f6fc5", "Solar": "#ffd23f", "Wind": "#7cc6f2"}
 SHIP = ["Fuel oil", "Light oil", "LNG", "Methanol", "Ethanol", "Hydrogen", "Ammonia", "Electricity"]
-SHIP_COLOR = dict(zip(SHIP, PALETTE))
-POLICY_COLOR = dict(zip(POLICIES, PALETTE[:3]))
+SHIP_COLOR = {"Fuel oil": "#3d3d3d", "Light oil": "#a87b5a", "LNG": "#f2a600", "Methanol": "#e2725b",
+              "Ethanol": "#4f9a3a", "Hydrogen": "#7cc6f2", "Ammonia": "#8e6bd6", "Electricity": "#1f6fc5"}
+# policy stringency: grey (none) -> amber -> red
+POLICY_COLOR = {"no policy": "#6b6b6b", "1000f": "#f2a600", "600f": "#d9343a"}
 BUNKER = {"foil_bunker": "Fuel oil", "loil_bunker": "Light oil", "LNG_bunker": "LNG", "meth_bunker": "Methanol",
           "eth_bunker": "Ethanol", "LH2_bunker": "Hydrogen", "NH3_bunker": "Ammonia", "elec_bunker": "Electricity"}
 
@@ -94,7 +102,7 @@ def extract():
         act = act.groupby(["node_loc", "technology", "year_act"], as_index=False)["lvl"].sum()
         for (node, tec, year, v) in act.itertuples(index=False):
             if tec in BUNKER:
-                rows.append((ssp, policy, "ship fuel (GWa)", node, year, BUNKER[tec], v))
+                rows.append((ssp, policy, "ship fuel (EJ)", node, year, BUNKER[tec], v * EJ))
             else:
                 cat, sign = pe_sign(tec)
                 rows.append((ssp, policy, "primary energy (EJ)", node, year, cat, sign * v * EJ))
@@ -105,10 +113,6 @@ def extract():
     mp.close_db()
     df = pd.DataFrame(rows, columns=["ssp", "policy", "variable", "node", "year", "category", "value"])
     df = df.groupby(["ssp", "policy", "variable", "node", "year", "category"], as_index=False)["value"].sum()
-    # policy runs start in 2025: their 2020 is the baseline's 2020
-    base20 = df[(df.policy == "no policy") & (df.year == 2020)]
-    for p in ["1000f", "600f"]:
-        df = pd.concat([df[~((df.policy == p) & (df.year == 2020))], base20.assign(policy=p)])
     DATA.parent.mkdir(exist_ok=True)
     df.to_csv(DATA, index=False)
     return df
@@ -122,8 +126,8 @@ def style(ax):
     for side in ("left", "bottom"):
         ax.spines[side].set_color(QUIET)
     ax.tick_params(colors=QUIET, labelsize=8)
-    ax.set_xlim(2020, 2100)
-    ax.set_xticks([2020, 2040, 2060, 2080, 2100])
+    ax.set_xlim(2025, 2100)
+    ax.set_xticks([2025, 2050, 2075, 2100])
 
 
 def emissions_global(df):
@@ -139,7 +143,7 @@ def emissions_global(df):
         ax.axhline(0, color=QUIET, linewidth=0.8)
         ax.set_title(f"{ssp} shipping demand", fontsize=10, color=INK, loc="left")
         style(ax)
-        ax.set_xlim(2020, 2112)
+        ax.set_xlim(2025, 2112)
     axes[0].set_ylabel("Global CO2 (GtCO2/yr)", color=QUIET, fontsize=9)
     fig.suptitle("Economy-wide CO2 turns net-negative around 2070 under both carbon prices", x=0.01, ha="left",
                  fontsize=12, color=INK, fontweight="bold")
@@ -156,7 +160,7 @@ def emissions_regional(df, ssp):
             x = d[(d.node == node) & (d.policy == p)].sort_values("year")
             ax.plot(x.year, x.value, color=POLICY_COLOR[p], linewidth=2, label=p)
         ax.axhline(0, color=QUIET, linewidth=0.8)
-        ax.set_title(node[4:], fontsize=10, color=INK, loc="left")
+        ax.set_title(NAMES[node], fontsize=10, color=INK, loc="left")
         style(ax)
     fig.suptitle(f"CO2 by region, {ssp} (GtCO2/yr)", x=0.01, ha="left", fontsize=12, color=INK, fontweight="bold")
     fig.legend(*axes.flat[0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=9)
@@ -172,7 +176,7 @@ def stacked(df, variable, ssp, policy, cats, colors, title, unit):
         p = p.reindex(index=YEARS, columns=cats).fillna(0).clip(lower=0)
         ax.stackplot(p.index, [p[c] for c in cats], colors=[colors[c] for c in cats], labels=cats,
                      edgecolor="white", linewidth=0.6)
-        ax.set_title(node[4:], fontsize=10, color=INK, loc="left")
+        ax.set_title(NAMES[node], fontsize=10, color=INK, loc="left")
         style(ax)
     fig.suptitle(f"{title}, {ssp}, {policy} ({unit})", x=0.01, ha="left", fontsize=12, color=INK,
                  fontweight="bold")
@@ -196,7 +200,7 @@ def main():
         for p in POLICIES:
             tag = p.replace(" ", "")
             figs.append((f"4_ship_fuel_{s}_{tag}",
-                         stacked(df, "ship fuel (GWa)", s, p, SHIP, SHIP_COLOR, "Ship fuel by region", "GWa")))
+                         stacked(df, "ship fuel (EJ)", s, p, SHIP, SHIP_COLOR, "Ship fuel by region", "EJ/yr")))
     with PdfPages(OUT / "all.pdf") as pdf:
         for name, fig in figs:
             fig.savefig(OUT / f"{name}.png", dpi=150)
