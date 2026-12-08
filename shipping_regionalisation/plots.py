@@ -137,7 +137,7 @@ def emissions_global(df):
         for p in POLICIES:
             x = d[(d.ssp == ssp) & (d.policy == p)].sort_values("year")
             ax.plot(x.year, x.value, color=POLICY_COLOR[p], linewidth=2, label=p)
-            dy = {"no policy": 0, "1000f": 6, "600f": -6}[p]  # the two price paths end close together
+            dy = {"no policy": 0, "1000f": 6 if "600f" in POLICIES else 0, "600f": -6}[p]  # the two price paths end close together
             ax.annotate(p, (x.year.iloc[-1], x.value.iloc[-1]), xytext=(4, dy), textcoords="offset points",
                         fontsize=8, color=INK, va="center")
         ax.axhline(0, color=QUIET, linewidth=0.8)
@@ -145,7 +145,7 @@ def emissions_global(df):
         style(ax)
         ax.set_xlim(2025, 2112)
     axes[0].set_ylabel("Global CO2 (GtCO2/yr)", color=QUIET, fontsize=9)
-    fig.suptitle("Economy-wide CO2 turns net-negative around 2070 under both carbon prices", x=0.01, ha="left",
+    fig.suptitle("Economy-wide CO2 turns net-negative around 2070 under a carbon price", x=0.01, ha="left",
                  fontsize=12, color=INK, fontweight="bold")
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=8)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
@@ -187,8 +187,12 @@ def stacked(df, variable, ssp, policy, cats, colors, title, unit):
 
 
 def main():
+    global POLICIES, OUT
     df = pd.read_csv(DATA) if "--cached" in sys.argv and DATA.exists() else extract()
-    OUT.mkdir(exist_ok=True)
+    if "--deck" in sys.argv:  # no policy and 1000f only, for the slide deck
+        POLICIES = ["no policy", "1000f"]
+        OUT = HERE / "plots" / "deck"
+    OUT.mkdir(parents=True, exist_ok=True)
     figs = [("1_co2_global", emissions_global(df))]
     figs += [(f"2_co2_regions_{s}", emissions_regional(df, s)) for s in SSPS]
     for s in SSPS:
