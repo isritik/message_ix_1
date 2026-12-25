@@ -1,19 +1,54 @@
-# LNG shipped-trade pilot
+# Regional shipping in MESSAGEix
 
-Plan: https://claude.ai/artifact/RvnhY55BsHaQCDYUnW81zP (tanker capacity at each exporter, one mode, as Ritik chose on 2026-12-17).
+Shipping demand comes from the gravity model, is split over the 12 regions, and is put into the
+MESSAGEix Materials R12 model. Four notebooks, run in this order:
+
+| Step | Notebook | Where | Conda environment | What it does |
+|---|---|---|---|---|
+| 1 | `1_regional_demand.ipynb` | `gravity_model-main/notebooks` | `gravitymodel` | gravity model to shipping energy per region |
+| 2 | `2_demand_to_message.ipynb` | `gravity_model-main/notebooks` | `gravitymodel` | regional shares and world levels, written to `data/` here |
+| 3 | `3_build_and_solve.ipynb` | here | `message` | copies the base, adds regional shipping, solves, adds a line to `runs.csv` |
+| 4 | `4_compare_runs.ipynb` | here | `message` | tables and figures for a list of runs, in `analysis_<label>/` |
+
+Each notebook has its settings in the first code cell. For a new MESSAGE run with the same demand, start at step 3.
+
+**The energy system is SSP2 in every run.** The SSP in notebook 3 only changes the shipping demand.
 
 ## Files
-- `shipped_trade.py`: one reusable function, `add_shipped_trade(scen, commodity, distances, fuel_intensity, ...)`, plus `calibrate_fuel_intensity` and `shipped_report`. It adds `LNG_shipped_exp_<j>`, `LNG_shipped_imp`, `LNG_bal` and `LNG_tanker_LNG`. CO2 sits only on the tanker. The old `LNG_exp/trd/imp` and the bilateral LNG route techs are switched off with a zero activity bound, and nothing is deleted.
-- `run_lng_pilot.py`: clones bilateral baseline v5 to `SSP2 v6.6 shipped LNG`, calibrates tanker fuel to 13 GWa in 2020, applies the layout, solves, and writes two CSVs. It does not change which version is the default.
 
-## Before running (copy both files into message_ix_1 on shipping-rebuild)
-1. In `run_lng_pilot.py`, fill in the four TODOs: the v5 scenario name, the distances CSV, the route tech prefix, and how a route name splits into exporter and importer.
-2. Source and destination levels are read from the old `LNG_exp` input and `LNG_imp` output, so the new techs connect at the same points.
+| File | What it is |
+|---|---|
+| `config.py` | folders, model names, regions, GAMS and Java path |
+| `regionalise_shipping.py` | the steps that put shipping on the regions (used by notebook 3) |
+| `data/gravity_shares_domestic.csv` | regional shares, from notebook 2 (same numbers as `gravity_shares2.csv`, used for v3) |
+| `data/mariteam_levels_gravity.csv` | world levels from the gravity model, used with `LEVELS = "gravity"` |
+| `runs.csv` | the run register |
+| `archive/` | older scripts and notebooks; see the README there |
 
-## Not yet done (phase 2)
-- `bunker_global_LNG` and `LNG_tobunker`: the current bunker workflow keeps working as it is for the pilot.
-- Removing the LNG share from the exogenous `shp_LNG` demand. With `LNG_trd` switched off, its `shp_LNG` link goes away, so check the gas-carrier total.
-- Share constraints (`lim_exp_*`) that name `LNG_exp`: they may need the new exporter techs added.
-- Historical activity for the new techs in 2020 isn't set yet. The model chooses the 2020 routes freely in model years.
+The default world levels are the old MariTEAM ones, `Message model/mariteam_compiled.csv`.
 
-Untested: message_ix isn't available where this was written, so the first run may need small fixes.
+## Run register
+
+`runs.csv` has one line per scenario version: scenario, version, date, inputs, options, objective, status.
+
+| Status | Meaning |
+|---|---|
+| `base` | the scenario every baseline starts from |
+| `current` | use these results: the four v3 runs |
+| `superseded` | older runs, kept in the database |
+| `test` | made to check the code, not for results |
+| `not solved` | built only |
+
+## On hold
+
+Kept as they were, and not part of the four steps:
+
+* bilateral trade: `bilateral_trade.py`, `run_bilateral.py` (uses the version 1 build, `regionalise_shipping_v1.py`),
+  `baci_energy.py`, `gravity_shares.py`
+* LNG shipped-trade pilot: `shipped_trade.py`, `run_lng_pilot.py` (see `README_lng_pilot.md`)
+* `unlock_scenario.py`: unlocks a scenario after a crashed run
+
+## Going back
+
+The tag `v3-dec-2026` has the code as it was for the v3 runs, before the clean-up: `git checkout v3-dec-2026`,
+and back with `git checkout shipping-rebuild`.

@@ -1,0 +1,38 @@
+scenario,version,date,inputs,options,objective,status
+SSP2 v6.6 IIASA,1,2026-12-03,imported from file,the starting point of every baseline,4319907.5,base
+SSP2 v6.6 regional shipping,1,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/; locked in the database, objective not read",,superseded
+SSP2 v6.6 regional shipping,2,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4317961.0,superseded
+SSP2 v6.6 shipping transition SSP2-Baseline,1,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4330134.5,superseded
+SSP2,1,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4330134.5,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline,1,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4328620.0,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline,2,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/; not solved",,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline,3,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/; not solved",,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline,4,2026-12-03,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4331756.5,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline,5,2026-12-07,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/; locked in the database, objective not read",,superseded
+SSP2 v6.6 shipping bilateral SSP1-Baseline,1,2026-12-07,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4332399.0,superseded
+SSP2 v6.6 shipping bilateral SSP3-Baseline,1,2026-12-07,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4327881.5,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline tax1000f fy2025,1,2026-12-07,copied from SSP2 v6.6 shipping bilateral SSP2-Baseline v5,"not recorded here, see archive/",4937234.5,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline tax600f fy2025,1,2026-12-07,copied from SSP2 v6.6 shipping bilateral SSP2-Baseline v5,"not recorded here, see archive/",5521961.5,superseded
+SSP2 v6.6 shipping bilateral SSP1-Baseline tax1000f fy2025,1,2026-12-07,copied from SSP2 v6.6 shipping bilateral SSP1-Baseline v1,"not recorded here, see archive/",4939270.5,superseded
+SSP2 v6.6 shipping bilateral SSP1-Baseline tax600f fy2025,1,2026-12-07,copied from SSP2 v6.6 shipping bilateral SSP1-Baseline v1,"not recorded here, see archive/",5524941.0,superseded
+SSP2 v6.6 shipping bilateral SSP3-Baseline tax1000f fy2025,1,2026-12-07,copied from SSP2 v6.6 shipping bilateral SSP3-Baseline v1,"not recorded here, see archive/",4922923.0,superseded
+SSP2 v6.6 shipping bilateral SSP3-Baseline tax600f fy2025,1,2026-12-07,copied from SSP2 v6.6 shipping bilateral SSP3-Baseline v1,"not recorded here, see archive/",5502820.0,superseded
+SSP2 v6.6 shipped LNG,1,2026-12-17,copied from SSP2 v6.6 shipping bilateral SSP2-Baseline v5,"not recorded here, see archive/; locked in the database, objective not read",,superseded
+SSP2 v6.6 shipped LNG,2,2026-12-17,copied from SSP2 v6.6 shipping bilateral SSP2-Baseline v5,"not recorded here, see archive/; locked in the database, objective not read",,superseded
+SSP2 v6.6 shipped LNG,3,2026-12-18,copied from SSP2 v6.6 shipping bilateral SSP2-Baseline v5,"not recorded here, see archive/; not solved",,superseded
+SSP2 v6.6 shipping transition SSP2-Baseline,2,2026-12-19,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/; not solved",,superseded
+SSP2 v6.6 shipping transition SSP2-Baseline,3,2026-12-19,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4329919.0,superseded
+SSP2 v6.6 shipping transition SSP2-Baseline,4,2026-12-20,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4330121.0,superseded
+SSP2 v6.6 IIASA noIMO,1,2026-12-20,copied from SSP2 v6.6 IIASA v1,"not recorded here, see archive/",4315788.0,superseded
+SSP2 v6.6 shipping transition SSP2-Baseline noIMO,1,2026-12-20,copied from SSP2 v6.6 shipping transition SSP2-Baseline v4,"not recorded here, see archive/",4324646.0,superseded
+SSP2 v6.6 shipping bilateral SSP2-Baseline noIMO,1,2026-12-20,copied from SSP2 v6.6 shipping bilateral SSP2-Baseline v5,"not recorded here, see archive/",4326499.5,superseded
+SSP2 v6.6 shipping v2 A SSP2-Baseline,1,2026-12-21,copied from SSP2 v6.6 IIASA v1; gravity_shares2.csv; mariteam_compiled.csv,ssp=SSP2; links=A; imo_cap=False; levels=old; not solved,,superseded
+SSP2 v6.6 shipping v2 A SSP2-Baseline,2,2026-12-21,copied from SSP2 v6.6 IIASA v1; gravity_shares2.csv; mariteam_compiled.csv,ssp=SSP2; links=A; imo_cap=False; levels=old,4314279.0,superseded
+SSP2 v6.6 shipping v2 C SSP2-Baseline,1,2026-12-21,copied from SSP2 v6.6 IIASA v1; gravity_shares2.csv; mariteam_compiled.csv,ssp=SSP2; links=C; imo_cap=False; levels=old,4316693.0,superseded
+SSP2 v6.6 shipping v2 A2 SSP2-Baseline,1,2026-12-21,copied from SSP2 v6.6 IIASA v1; gravity_shares2.csv; mariteam_compiled.csv,ssp=SSP2; links=A2; imo_cap=False; levels=old,4314055.0,superseded
+SSP2 v6.6 shipping v2 A SSP2-Baseline tax1000f fy2025,1,2026-12-22,copied from SSP2 v6.6 shipping v2 A SSP2-Baseline v2; tax_emission_1000f.csv,ssp=SSP2; links=A; carbon_price=1000f,4930247.0,superseded
+SSP2 v6.6 shipping v3 A SSP2-Baseline,1,2026-12-22,copied from SSP2 v6.6 IIASA v1; gravity_shares2.csv; mariteam_compiled.csv,ssp=SSP2; links=A; imo_cap=False; levels=old,4314471.0,current
+SSP2 v6.6 shipping v3 A2 SSP2-Baseline,1,2026-12-22,copied from SSP2 v6.6 IIASA v1; gravity_shares2.csv; mariteam_compiled.csv,ssp=SSP2; links=A2; imo_cap=False; levels=old,4314206.5,current
+SSP2 v6.6 shipping v3 C SSP2-Baseline,1,2026-12-22,copied from SSP2 v6.6 IIASA v1; gravity_shares2.csv; mariteam_compiled.csv,ssp=SSP2; links=C; imo_cap=False; levels=old,4316427.5,current
+SSP2 v6.6 shipping v3 A SSP2-Baseline tax1000f fy2025,1,2026-12-22,copied from SSP2 v6.6 shipping v3 A SSP2-Baseline v1; tax_emission_1000f.csv,ssp=SSP2; links=A; carbon_price=1000f,4930213.5,current
+SSP2 v6.6 shipping merge test A SSP2-Baseline,1,2026-12-25,gravity_shares_domestic.csv; mariteam_compiled.csv,ssp=SSP2; links=A; imo_cap=False; levels=old,4314471.0,test
