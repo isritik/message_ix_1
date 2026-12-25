@@ -7,6 +7,7 @@ __pycache__/
 
 # Large result tables
 data/plot_data.csv
+data/final_energy.csv
 data.csv
 ship_fuel_*.csv
 
