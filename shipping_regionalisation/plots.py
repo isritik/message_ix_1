@@ -47,6 +47,12 @@ SHIP_COLOR = {"Fuel oil": "#3d3d3d", "Light oil": "#a87b5a", "LNG": "#f2a600", "
               "Ethanol": "#4f9a3a", "Hydrogen": "#7cc6f2", "Ammonia": "#8e6bd6", "Electricity": "#1f6fc5"}
 # policy stringency: grey (none) -> amber -> red
 POLICY_COLOR = {"no policy": "#6b6b6b", "1000f": "#f2a600", "600f": "#d9343a"}
+SEGMENTS = ["Container", "Bulk", "Oil tanker", "Chemical tanker", "Gas carrier", "General cargo", "Ro-ro"]
+SEGMENT_COLOR = {"Container": "#257de0", "Bulk": "#8c5a3c", "Oil tanker": "#3d3d3d", "Chemical tanker": "#ee7fac",
+                 "Gas carrier": "#f2a600", "General cargo": "#00b894", "Ro-ro": "#6a4ce2"}
+SEGMENT_OF = {"bulk": "Bulk", "solid": "Bulk", "container": "Container", "general": "General cargo", "roro": "Ro-ro",
+              "oil": "Oil tanker", "chemical": "Chemical tanker", "LNG": "Gas carrier"}
+BAR_YEARS = [2025, 2050, 2070, 2100]
 BUNKER = {"foil_bunker": "Fuel oil", "loil_bunker": "Light oil", "LNG_bunker": "LNG", "meth_bunker": "Methanol",
           "eth_bunker": "Ethanol", "LH2_bunker": "Hydrogen", "NH3_bunker": "Ammonia", "elec_bunker": "Electricity"}
 
@@ -54,6 +60,8 @@ BUNKER = {"foil_bunker": "Fuel oil", "loil_bunker": "Light oil", "LNG_bunker": "
 def pe_sign(tec):
     """(category, +1/-1) for technologies that make up primary energy, else None."""
     t = tec
+    if t.endswith("_mpen"):  # methane-penalty mirrors of extraction, not extra supply
+        return None
     if t in ("coal_extr", "lignite_extr", "coal_imp"):
         return "Coal", 1
     if t == "coal_exp":
@@ -106,6 +114,16 @@ def extract():
             else:
                 cat, sign = pe_sign(tec)
                 rows.append((ssp, policy, "primary energy (EJ)", node, year, cat, sign * v * EJ))
+        # shipping service by segment = what the bunker technologies deliver (exogenous + trade-linked)
+        shp = [c for c in s.set("commodity") if c.startswith("shp_")]
+        out = s.par("output", filters={"commodity": shp, "year_act": YEARS})
+        out = out.drop_duplicates(["node_loc", "technology", "year_act", "mode", "commodity"])
+        a = s.var("ACT", filters={"technology": list(out.technology.unique()), "year_act": YEARS})
+        a = a.groupby(["node_loc", "technology", "year_act", "mode"], as_index=False)["lvl"].sum()
+        m = a.merge(out, on=["node_loc", "technology", "year_act", "mode"])
+        m["segment"] = m.commodity.str.split("_").str[1].map(SEGMENT_OF)
+        for (node, year, seg), v in (m.lvl * m.value).groupby([m.node_loc, m.year_act, m.segment]).sum().items():
+            rows.append((ssp, policy, "shipping service (EJ)", node, year, seg, v * EJ))
         e = s.var("EMISS", filters={"emission": ["TCE_CO2"], "year": YEARS})
         for (node, year), v in e.groupby(["node", "year"])["lvl"].sum().items():
             rows.append((ssp, policy, "CO2 (GtCO2)", node, year, "CO2", v * 44 / 12 / 1000))
@@ -168,21 +186,114 @@ def emissions_regional(df, ssp):
     return fig
 
 
-def stacked(df, variable, ssp, policy, cats, colors, title, unit):
+def stacked(df, variable, ssp, policy, cats, colors, title, unit, sharey=False, bars=False):
     d = df[(df.variable == variable) & (df.ssp == ssp) & (df.policy == policy) & df.node.isin(REGIONS)]
-    fig, axes = plt.subplots(3, 4, figsize=(13, 8.5), sharex=True)
+    fig, axes = plt.subplots(3, 4, figsize=(13, 8.5), sharex=True, sharey=sharey)
     for ax, node in zip(axes.flat, REGIONS):
         p = d[d.node == node].pivot_table(index="year", columns="category", values="value", aggfunc="sum")
         p = p.reindex(index=YEARS, columns=cats).fillna(0).clip(lower=0)
-        ax.stackplot(p.index, [p[c] for c in cats], colors=[colors[c] for c in cats], labels=cats,
-                     edgecolor="white", linewidth=0.6)
+        if bars:  # one stacked bar per model year
+            bottom = 0
+            for c in cats:
+                ax.bar(p.index, p[c], 3.6, bottom=bottom, color=colors[c], label=c, edgecolor="white", linewidth=0.3)
+                bottom = bottom + p[c]
+        else:
+            ax.stackplot(p.index, [p[c] for c in cats], colors=[colors[c] for c in cats], labels=cats,
+                         edgecolor="white", linewidth=0.6)
         ax.set_title(NAMES[node], fontsize=10, color=INK, loc="left")
         style(ax)
+        if bars:
+            ax.set_xlim(2021, 2104)
+            ax.grid(axis="x", visible=False)
+        ax.tick_params(labelleft=True)
     fig.suptitle(f"{title}, {ssp}, {policy} ({unit})", x=0.01, ha="left", fontsize=12, color=INK,
                  fontweight="bold")
     handles, labels = axes.flat[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper right", ncol=len(cats), frameon=False, fontsize=8)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
+    return fig
+
+
+def segment_panel(ax, d, label_size=6.5):
+    """Bars per year and policy, stacked by segment, for the rows in d (summed over nodes)."""
+    w = 0.8 / len(POLICIES)
+    for i, p in enumerate(POLICIES):
+        x = d[d.policy == p].pivot_table(index="year", columns="category", values="value", aggfunc="sum")
+        x = x.reindex(index=BAR_YEARS, columns=SEGMENTS).fillna(0)
+        pos = [j + (i - (len(POLICIES) - 1) / 2) * w for j in range(len(BAR_YEARS))]
+        bottom = [0.0] * len(BAR_YEARS)
+        for seg in SEGMENTS:
+            ax.bar(pos, x[seg], w * 0.92, bottom=bottom, color=SEGMENT_COLOR[seg], label=seg,
+                   edgecolor="white", linewidth=0.4)
+            bottom = [b + v for b, v in zip(bottom, x[seg])]
+        if label_size:
+            for px, b in zip(pos, bottom):
+                ax.annotate({"no policy": "NP", "1000f": "1000", "600f": "600"}[p], (px, b), xytext=(0, 1.5),
+                            textcoords="offset points", ha="center", va="bottom", fontsize=label_size, color=QUIET)
+    ax.set_xticks(range(len(BAR_YEARS)))
+    ax.set_xticklabels(BAR_YEARS)
+    ax.grid(axis="y", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(colors=QUIET, labelsize=8)
+
+
+def bars_title():
+    return ", ".join({"no policy": "NP = no policy", "1000f": "1000 = 1000f", "600f": "600 = 600f"}[p]
+                     for p in POLICIES)
+
+
+def segments_regional(df, ssp):
+    """Shipping service by segment for each region (fuel bunkered there), one figure per SSP."""
+    d = df[(df.variable == "shipping service (EJ)") & (df.ssp == ssp)]
+    fig, axes = plt.subplots(3, 4, figsize=(13, 8.5))
+    for ax, node in zip(axes.flat, REGIONS):
+        segment_panel(ax, d[d.node == node], label_size=0)
+        ax.tick_params(labelleft=True)
+        ax.set_title(NAMES[node], fontsize=10, color=INK, loc="left")
+    fig.suptitle(f"Shipping by segment and region, {ssp} (EJ/yr; left bar {POLICIES[0]}, then "
+                 + ", ".join(POLICIES[1:]) + ")", x=0.01, ha="left", fontsize=12, color=INK, fontweight="bold")
+    h, l = axes.flat[0].get_legend_handles_labels()
+    fig.legend(h[:len(SEGMENTS)], l[:len(SEGMENTS)], loc="lower center", ncol=len(SEGMENTS), frameon=False, fontsize=8)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.95))
+    return fig
+
+
+def segments_bars(df):
+    """Global shipping service by segment: one panel per SSP, bars per year and policy."""
+    d = df[(df.variable == "shipping service (EJ)") & df.node.isin(REGIONS)]
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.6), sharey=True)
+    w = 0.8 / len(POLICIES)
+    for ax, ssp in zip(axes, SSPS):
+        for i, p in enumerate(POLICIES):
+            x = d[(d.ssp == ssp) & (d.policy == p)].pivot_table(index="year", columns="category", values="value",
+                                                                 aggfunc="sum")
+            x = x.reindex(index=BAR_YEARS, columns=SEGMENTS).fillna(0)
+            pos = [j + (i - (len(POLICIES) - 1) / 2) * w for j in range(len(BAR_YEARS))]
+            bottom = [0.0] * len(BAR_YEARS)
+            for seg in SEGMENTS:
+                ax.bar(pos, x[seg], w * 0.92, bottom=bottom, color=SEGMENT_COLOR[seg], label=seg,
+                       edgecolor="white", linewidth=0.4)
+                bottom = [b + v for b, v in zip(bottom, x[seg])]
+            for px, b in zip(pos, bottom):
+                ax.text(px, b + 0.15, {"no policy": "NP", "1000f": "1000", "600f": "600"}[p], ha="center",
+                        va="bottom", fontsize=6.5, color=QUIET)
+        ax.set_xticks(range(len(BAR_YEARS)))
+        ax.set_xticklabels(BAR_YEARS)
+        ax.set_title(f"{ssp} shipping demand", fontsize=10, color=INK, loc="left")
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(colors=QUIET, labelsize=8)
+    axes[0].set_ylabel("Shipping service (EJ/yr, fuel-oil equivalent)", color=QUIET, fontsize=9)
+    fig.suptitle("Global shipping by segment (bars: " + ", ".join({"no policy": "NP = no policy", "1000f": "1000 = 1000f",
+                 "600f": "600 = 600f"}[p] for p in POLICIES) + ")", x=0.01, ha="left", fontsize=12, color=INK,
+                 fontweight="bold")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h[:len(SEGMENTS)], l[:len(SEGMENTS)], loc="lower center", ncol=len(SEGMENTS), frameon=False, fontsize=8)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.94))
     return fig
 
 
@@ -205,6 +316,13 @@ def main():
             tag = p.replace(" ", "")
             figs.append((f"4_ship_fuel_{s}_{tag}",
                          stacked(df, "ship fuel (EJ)", s, p, SHIP, SHIP_COLOR, "Ship fuel by region", "EJ/yr")))
+    figs.append(("5_shipping_segments", segments_bars(df)))
+    figs += [(f"6_shipping_segments_{s}", segments_regional(df, s)) for s in SSPS]
+    for s in SSPS:
+        for p in POLICIES:
+            figs.append((f"7_shipping_segments_{s}_{p.replace(' ', '')}",
+                         stacked(df, "shipping service (EJ)", s, p, SEGMENTS, SEGMENT_COLOR,
+                                 "Shipping by segment", "EJ/yr", bars=True)))
     with PdfPages(OUT / "all.pdf") as pdf:
         for name, fig in figs:
             fig.savefig(OUT / f"{name}.png", dpi=150)

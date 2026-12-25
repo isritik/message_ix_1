@@ -1,0 +1,19 @@
+# Outputs that the scripts and notebooks rebuild: keep them out of git
+analysis_*/
+plots/
+logs/
+__pycache__/
+.ipynb_checkpoints/
+
+# Large result tables
+data/plot_data.csv
+data.csv
+ship_fuel_*.csv
+
+# Solver and database files
+*.gdx
+*.lst
+*.log
+*.lobs
+*.lck
+*.script

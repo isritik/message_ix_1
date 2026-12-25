@@ -1,0 +1,4 @@
+# Notebooks are committed without outputs (the local copies keep theirs).
+# The "nbclear" filter is set in .git/config:
+#   git config filter.nbclear.clean "python -m jupyter nbconvert --to notebook --ClearOutputPreprocessor.enabled=True --stdin --stdout --log-level=ERROR"
+*.ipynb filter=nbclear
