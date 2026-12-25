@@ -15,7 +15,7 @@ import message_ix
 import pandas as pd
 
 from bilateral_trade import bilateralise
-from regionalise_shipping import build
+from regionalise_shipping_v1 import build
 
 MODEL = "MESSAGEix Materials R12"
 BASE = "SSP2 v6.6 IIASA"
