@@ -1,7 +1,7 @@
 # Regional shipping in MESSAGEix
 
 Shipping demand comes from the gravity model, is split over the 12 regions, and is put into the
-MESSAGEix Materials R12 model. Four notebooks, run in this order:
+MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 and 6 are extra:
 
 | Step | Notebook | Where | Conda environment | What it does |
 |---|---|---|---|---|
@@ -9,10 +9,24 @@ MESSAGEix Materials R12 model. Four notebooks, run in this order:
 | 2 | `2_demand_to_message.ipynb` | `gravity_model-main/notebooks` | `gravitymodel` | regional shares and world levels, written to `data/` here |
 | 3 | `3_build_and_solve.ipynb` | here | `message` | copies the base, adds regional shipping, solves, adds a line to `runs.csv` |
 | 4 | `4_compare_runs.ipynb` | here | `message` | tables and figures for a list of runs, in `analysis_<label>/` |
+| 5 | `5_fuel_parameters.ipynb` | here | `message` | all costs, emission factors and limits that decide the ship fuel |
+| 6 | `6_methanol_test.ipynb` | here | `message` | test: methanol ships pay no onboard CO2 |
 
 Each notebook has its settings in the first code cell. For a new MESSAGE run with the same demand, start at step 3.
 
 **The energy system is SSP2 in every run.** The SSP in notebook 3 only changes the shipping demand.
+
+## Main case and sensitivity case
+
+| Case | World shipping demand | `LEVELS` in notebook 3 | Runs (baseline and 1000f) |
+|---|---|---|---|
+| **Main** | growth from our gravity model, starting at the MariTEAM 2025 level (298 GWa) | `"gravity_anchored"` (default) | `SSP2 v6.6 shipping v4 anchored LH2 fix A ...` |
+| Sensitivity | MariTEAM levels, from Diogo | `"old"` | `SSP2 v6.6 shipping v3 LH2 fix A ...` |
+
+* **Solve to 2110, report to 2100.** 2110 is a buffer year that keeps end-of-horizon effects away from the results. Never show it.
+* **Hydrogen limit:** in both cases the 10% limit on hydrogen ships also holds in 2110. Runs without "LH2 fix" in the name do not have this.
+* **Open question, waiting for Diogo's answer:** methanol ships pay the carbon price on all their CO2, also when the methanol is made from biomass;
+  ethanol ships pay nothing. This decides between ethanol and methanol in the 1000f runs (see notebook 6). Until then, treat that split as provisional.
 
 ## Files
 
@@ -26,7 +40,7 @@ Each notebook has its settings in the first code cell. For a new MESSAGE run wit
 | `runs.csv` | the run register |
 | `archive/` | older scripts and notebooks; see the README there |
 
-The default world levels are the old MariTEAM ones, `Message model/mariteam_compiled.csv`.
+The MariTEAM levels of the sensitivity case are in `Message model/mariteam_compiled.csv`.
 
 ## Run register
 
@@ -35,7 +49,8 @@ The default world levels are the old MariTEAM ones, `Message model/mariteam_comp
 | Status | Meaning |
 |---|---|
 | `base` | the scenario every baseline starts from |
-| `current` | use these results: the four v3 runs |
+| `current` | use these results: the two v4 runs with the hydrogen fix. v3 A2 and v3 C (other link options, baseline only) also keep this status, but were made before the fix |
+| `sensitivity` | the two v3 runs with the hydrogen fix |
 | `superseded` | older runs, kept in the database |
 | `test` | made to check the code, not for results |
 | `not solved` | built only |

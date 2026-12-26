@@ -19,10 +19,10 @@ MESSAGE_INPUTS = DOCUMENTS / "Message model"        # MariTEAM levels and carbon
 
 # Input files
 SHARES = DATA / "gravity_shares_domestic.csv"            # written by 2_demand_to_message.ipynb
-LEVELS = {
-    "old": MESSAGE_INPUTS / "mariteam_compiled.csv",     # MariTEAM levels (default)
+LEVELS = {   # main case: "gravity_anchored"; "old" is the sensitivity case
+    "old": MESSAGE_INPUTS / "mariteam_compiled.csv",     # MariTEAM levels (sensitivity case)
     "gravity": DATA / "mariteam_levels_gravity.csv",     # written by 2_demand_to_message.ipynb
-    "gravity_anchored": DATA / "mariteam_levels_gravity_anchored.csv",  # same, but starts at the MariTEAM 2025 level
+    "gravity_anchored": DATA / "mariteam_levels_gravity_anchored.csv",  # same, but starts at the MariTEAM 2025 level (main case)
 }
 
 # Programs
