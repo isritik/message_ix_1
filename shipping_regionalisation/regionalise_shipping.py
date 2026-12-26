@@ -413,7 +413,7 @@ def add_regional_tobunker(scen):
 
 
 # 9 ----------------------------------------------------------------------------
-def move_shares_to_world(scen):
+def move_shares_to_world(scen, h2_limit_2110=True):
     """Fuel-share constraints and the IMO emission bound move from R12_GLB to
     World (R12_GLB is a sibling of the regions, not their parent)."""
     for name in ["map_shares_commodity_share", "map_shares_commodity_total"]:
@@ -429,6 +429,14 @@ def move_shares_to_world(scen):
         if len(df):
             scen.remove_par(par, df)
             scen.add_par(par, df.assign(node_share="World"))
+    if h2_limit_2110:
+        # The hydrogen limit in the base stops at 2100, but the model runs to 2110.
+        # Without a 2110 limit the model builds too many hydrogen ships in 2100.
+        limit = scen.par("share_commodity_up", filters={"shares": ["share_LH2"], "node_share": ["World"],
+                                                        "year_act": [2100]})
+        assert len(limit) == 1, "expected one hydrogen limit in 2100"
+        scen.add_par("share_commodity_up", limit.assign(year_act=2110))
+        print(f"hydrogen limit of 2100 ({limit['value'].iloc[0]:.0%}) also used in 2110")
     be = scen.par("bound_emission", filters={"node": [GLB], "type_tec": ["bunkers"]})
     if len(be):
         scen.remove_par("bound_emission", be)
@@ -581,14 +589,15 @@ def calibration_table(scen, base, coef, target):
 
 
 # ------------------------------------------------------------------------------
-def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None):
+def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None, h2_limit_2110=True):
     """Apply all steps. scen: checked-out clone of the base; base: the solved
     base (for 2020 trade); shares: gravity shares rows for one SSP;
     mariteam: mariteam_compiled.csv rows for that SSP, indexed by year;
     links: "A" (cargo linked to MESSAGE trade), "A2" (as A, physical LNG and
            ammonia coefficients) or "C" (all exogenous);
     imo_cap: keep the IMO ship-emission cap (default: removed);
-    fuel_mix: optional regional 2015 bunker fuel mix (see split_history)."""
+    fuel_mix: optional regional 2015 bunker fuel mix (see split_history);
+    h2_limit_2110: use the 2100 limit on hydrogen ships in 2110 too (False = as in v3)."""
     assert links in ("A", "A2", "C"), "links must be A, A2 or C"
     set_sectors(links)
     if links == "C":  # oil tankers become exogenous: they need regional shares and MariTEAM levels
@@ -609,7 +618,7 @@ def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None)
     move_bunker_modes(scen, shares, weight)
     copy_bunker_limits(scen, weight)
     add_regional_tobunker(scen)
-    move_shares_to_world(scen)
+    move_shares_to_world(scen, h2_limit_2110)
     add_electric_ships(scen)
     add_capture_to_shares(scen)
     clean_up(scen, imo_cap)
