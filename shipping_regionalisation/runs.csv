@@ -43,3 +43,4 @@ SSP2 v6.6 shipping v3 LH2 fix A SSP2-Baseline,1,2026-12-26,gravity_shares_domest
 SSP2 v6.6 shipping v3 LH2 fix A SSP2-Baseline tax1000f fy2025,1,2026-12-26,SSP2 v6.6 shipping v3 LH2 fix A SSP2-Baseline v1; tax_emission_1000f.csv,ssp=SSP2; links=A; carbon_price=1000f,4931090.5,test
 SSP2 v6.6 shipping v4 anchored LH2 fix A SSP2-Baseline,1,2026-12-26,gravity_shares_domestic.csv; mariteam_levels_gravity_anchored.csv,ssp=SSP2; links=A; imo_cap=False; levels=gravity_anchored; h2_limit_2110=True,4315351.5,test
 SSP2 v6.6 shipping v4 anchored LH2 fix A SSP2-Baseline tax1000f fy2025,1,2026-12-26,SSP2 v6.6 shipping v4 anchored LH2 fix A SSP2-Baseline v1; tax_emission_1000f.csv,ssp=SSP2; links=A; carbon_price=1000f,4940507.5,test
+SSP2 v6.6 shipping v4 methanol test A SSP2-Baseline tax1000f fy2025,1,2026-12-26,SSP2 v6.6 shipping v4 anchored LH2 fix A SSP2-Baseline tax1000f fy2025 v1,carbon_price=1000f; methanol ships without onboard CO2,4931566.5,test
