@@ -22,6 +22,7 @@ SHARES = DATA / "gravity_shares_domestic.csv"            # written by 2_demand_t
 LEVELS = {
     "old": MESSAGE_INPUTS / "mariteam_compiled.csv",     # MariTEAM levels (default)
     "gravity": DATA / "mariteam_levels_gravity.csv",     # written by 2_demand_to_message.ipynb
+    "gravity_anchored": DATA / "mariteam_levels_gravity_anchored.csv",  # same, but starts at the MariTEAM 2025 level
 }
 
 # Programs

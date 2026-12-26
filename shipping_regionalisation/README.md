@@ -22,6 +22,7 @@ Each notebook has its settings in the first code cell. For a new MESSAGE run wit
 | `regionalise_shipping.py` | the steps that put shipping on the regions (used by notebook 3) |
 | `data/gravity_shares_domestic.csv` | regional shares, from notebook 2 (same numbers as `gravity_shares2.csv`, used for v3) |
 | `data/mariteam_levels_gravity.csv` | world levels from the gravity model, used with `LEVELS = "gravity"` |
+| `data/mariteam_levels_gravity_anchored.csv` | the same growth, but starting at the MariTEAM 2025 level, used with `LEVELS = "gravity_anchored"` |
 | `runs.csv` | the run register |
 | `archive/` | older scripts and notebooks; see the README there |
 
