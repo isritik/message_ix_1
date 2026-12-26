@@ -37,3 +37,5 @@ SSP2 v6.6 shipping v3 C SSP2-Baseline,1,2026-12-22,copied from SSP2 v6.6 IIASA v
 SSP2 v6.6 shipping v3 A SSP2-Baseline tax1000f fy2025,1,2026-12-22,copied from SSP2 v6.6 shipping v3 A SSP2-Baseline v1; tax_emission_1000f.csv,ssp=SSP2; links=A; carbon_price=1000f,4930213.5,current
 SSP2 v6.6 shipping merge test A SSP2-Baseline,1,2026-12-25,gravity_shares_domestic.csv; mariteam_compiled.csv,ssp=SSP2; links=A; imo_cap=False; levels=old,4314471.0,test
 SSP2 v6.6 shipping merge test A SSP2-Baseline tax1000f fy2025,1,2026-12-25,SSP2 v6.6 shipping merge test A SSP2-Baseline v1; tax_emission_1000f.csv,ssp=SSP2; links=A; carbon_price=1000f,4930213.5,test
+SSP2 v6.6 shipping v4 anchored A SSP2-Baseline,1,2026-12-26,gravity_shares_domestic.csv; mariteam_levels_gravity_anchored.csv,ssp=SSP2; links=A; imo_cap=False; levels=gravity_anchored,4315351.5,test
+SSP2 v6.6 shipping v4 anchored A SSP2-Baseline tax1000f fy2025,1,2026-12-26,SSP2 v6.6 shipping v4 anchored A SSP2-Baseline v1; tax_emission_1000f.csv,ssp=SSP2; links=A; carbon_price=1000f,4939444.0,test
