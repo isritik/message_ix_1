@@ -1,7 +1,7 @@
 # Regional shipping in MESSAGEix
 
 Shipping demand comes from the gravity model, is split over the 12 regions, and is put into the
-MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 and 6 are extra:
+MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 7 are extra:
 
 | Step | Notebook | Where | Conda environment | What it does |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 and 6 are extra
 | 4 | `4_compare_runs.ipynb` | here | `message` | tables and figures for a list of runs, in `analysis_<label>/` |
 | 5 | `5_fuel_parameters.ipynb` | here | `message` | all costs, emission factors and limits that decide the ship fuel |
 | 6 | `6_methanol_test.ipynb` | here | `message` | test: methanol ships pay no onboard CO2 |
+| 7 | `7_alcohol_emission_factors.ipynb` | here | `message` | test: the same CO2 rule for ethanol and methanol ships, with references |
 
 Each notebook has its settings in the first code cell. For a new MESSAGE run with the same demand, start at step 3.
 
