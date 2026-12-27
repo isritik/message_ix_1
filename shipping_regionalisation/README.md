@@ -1,7 +1,7 @@
 # Regional shipping in MESSAGEix
 
 Shipping demand comes from the gravity model, is split over the 12 regions, and is put into the
-MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 9 are extra:
+MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 10 are extra:
 
 | Step | Notebook | Where | Conda environment | What it does |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@ MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 9 are extra:
 | 7 | `7_alcohol_emission_factors.ipynb` | here | `message` | test: the same CO2 rule for ethanol and methanol ships, with references |
 | 8 | `8_electric_growth_test.ipynb` | here | `message` | test: electric ships with the same 2.5% growth limit as the other fuels |
 | 9 | `9_count_ship_co2_once.ipynb` | here | `message` | proof, fix and test: the CO2 of ship fuel is counted once |
+| 10 | `10_extraction_limit_test.ipynb` | here | `message` | test: the decline limit on oil and gas extraction keeps oil and LNG in ships |
 
 Each notebook has its settings in the first code cell. For a new MESSAGE run with the same demand, start at step 3.
 
@@ -36,6 +37,8 @@ Each notebook has its settings in the first code cell. For a new MESSAGE run wit
   by the CO2 of the ships.
 * **Fixed** in `regionalise_shipping.py` (`count_ship_co2_once`, setting `SHIP_CO2_ONCE` in notebook 3). Test runs: `SSP2 v6.6 shipping v4 CO2 once A ...`,
   see notebook 9. With the fix, methanol from biomass is chosen instead of ethanol. The main runs have not been replaced yet.
+* **About 60% of the oil and LNG in ships in 2100 is a model artefact** in the fixed 1000f run: the base lets extraction fall by only about 5% per year, and its
+  option for a faster decline (`soft_activity_lo = -0.05`) works the wrong way round. See notebook 10. The base has not been changed.
 
 ## Files
 
