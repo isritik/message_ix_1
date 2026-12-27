@@ -43,6 +43,7 @@ of the base. Each step is one function below, run in this order:
 10. add_electric_ships    battery-electric short-sea ships
 11. add_capture_to_shares onboard capture counts in the fuel-share constraints
 12. clean_up              leftover R12_GLB relations, IMO cap switch
+    count_ship_co2_once   the CO2 of ship fuel is counted once, as in the base
 13. checks and print-outs capture blocked before 2035, 2020 room per region, 2020 calibration
 """
 
@@ -93,6 +94,10 @@ FUELS = {
     "lh2": ("LH2_tobunker", {"M1": "secondary"}),
 }
 SHARES = ["share_fossil_foil", "share_fossil_LNG", "share_LH2"]
+# Regional ship-fuel supply -> the export technology of the same fuel. Exports take the carbon of the fuel off the
+# region (it was booked when the oil or gas was extracted), and the ship books it again. See count_ship_co2_once.
+SAME_CARBON_AS = {"foil_tobunker": "foil_exp", "loil_tobunker": "loil_exp", "LNG_tobunker": "LNG_exp", "meth_tobunker": "meth_exp"}
+CAPTURE_RATE = 0.5       # share of its own CO2 that a capture ship catches (carbon_capture, SSP2, in parameters_SSPs.yaml)
 ELECTRIC_GROWTH = 0.025  # growth limit of electric ships per year, the same as the other ship fuels (0.075 in runs up to Dec 2026)
 
 
@@ -529,6 +534,44 @@ def clean_up(scen, imo_cap):
         print(f"IMO cap off: removed {len(cap)} bound_emission rows")
 
 
+# 12a --------------------------------------------------------------------------
+def count_ship_co2_once(scen):
+    """Count the CO2 of ship fuel once, as in the base.
+
+    The model books carbon when oil, gas and coal are extracted. In the base, ship fuel is taken from exports, which take
+    this carbon off again, and then the ship books it. Our regional *_tobunker had no such line, so the carbon of fuel
+    oil, light oil and LNG was counted twice, and methanol from biomass paid although it nets to zero in the base.
+
+    1. The regional *_tobunker get the same CO2 lines as the exports of that fuel.
+    2. Capture ships book their own exhaust minus what they capture (it was only minus the captured part, times 1.2).
+       The captured CO2 still goes to the region that stores it (relation mar_co2_balance)."""
+    counted = ["CO2_Emission", "CO2_Emission_Global_Total"]
+    for supply, export in SAME_CARBON_AS.items():
+        lines = scen.par("relation_activity", filters={"technology": [export], "relation": counted})
+        assert lines["value"].nunique() == 1, f"{export}: expected one carbon value"
+        lines = lines.drop_duplicates(["relation", "year_act"])       # one line per year; every region has the same
+        out = scen.par("output", filters={"technology": [supply], "level": ["bunker"]})
+        rows = []
+        for n, mode in out[["node_loc", "mode"]].drop_duplicates().itertuples(index=False):
+            r = lines.assign(technology=supply, node_loc=n, mode=mode)
+            r["node_rel"] = r["node_rel"].where(r["relation"] == "CO2_Emission_Global_Total", n)
+            rows.append(r)
+        scen.add_par("relation_activity", pd.concat(rows))
+        print(f"{supply}: {lines['value'].iloc[0]} tC/kWa taken off, as in {export} ({len(pd.concat(rows))} lines)")
+
+    for capture in OCC:
+        ship = scen.par("relation_activity", filters={"technology": [capture.replace("_occ", "")], "relation": ["CO2_shipping"]})
+        assert ship["value"].nunique() == 1, f"{capture}: expected one CO2 value for the ship without capture"
+        exhaust = ship["value"].iloc[0]
+        lines = scen.par("relation_activity", filters={"technology": [capture], "relation": [
+            "CO2_shipping", "CO2_Emission_Global_Total", "mar_co2_balance"]})
+        to_storage = lines["relation"] == "mar_co2_balance"
+        lines["value"] = exhaust * (1 - CAPTURE_RATE)
+        lines.loc[to_storage, "value"] = -exhaust * CAPTURE_RATE
+        scen.add_par("relation_activity", lines)
+        print(f"{capture}: ship {exhaust * (1 - CAPTURE_RATE):.4f}, to storage {exhaust * CAPTURE_RATE:.4f} tC/kWa")
+
+
 # 12b --------------------------------------------------------------------------
 def check_2020_room(scen, base, coef):
     """Check only (nothing is changed): can every region deliver its 2020
@@ -591,7 +634,7 @@ def calibration_table(scen, base, coef, target):
 
 # ------------------------------------------------------------------------------
 def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None, h2_limit_2110=True,
-          electric_growth=ELECTRIC_GROWTH):
+          electric_growth=ELECTRIC_GROWTH, ship_co2_once=True):
     """Apply all steps. scen: checked-out clone of the base; base: the solved
     base (for 2020 trade); shares: gravity shares rows for one SSP;
     mariteam: mariteam_compiled.csv rows for that SSP, indexed by year;
@@ -600,7 +643,8 @@ def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None,
     imo_cap: keep the IMO ship-emission cap (default: removed);
     fuel_mix: optional regional 2015 bunker fuel mix (see split_history);
     h2_limit_2110: use the 2100 limit on hydrogen ships in 2110 too (False = as in v3);
-    electric_growth: growth limit of electric ships per year (0.025; use 0.075 to repeat the older runs)."""
+    electric_growth: growth limit of electric ships per year (0.025; use 0.075 to repeat the older runs);
+    ship_co2_once: count the CO2 of ship fuel once (False = twice, as in all older runs)."""
     assert links in ("A", "A2", "C"), "links must be A, A2 or C"
     set_sectors(links)
     if links == "C":  # oil tankers become exogenous: they need regional shares and MariTEAM levels
@@ -625,6 +669,8 @@ def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None,
     add_electric_ships(scen, electric_growth)
     add_capture_to_shares(scen)
     clean_up(scen, imo_cap)
+    if ship_co2_once:
+        count_ship_co2_once(scen)
 
     check_capture_blocked(scen)
     check_2020_room(scen, base, coef)

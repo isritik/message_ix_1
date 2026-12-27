@@ -1,7 +1,7 @@
 # Regional shipping in MESSAGEix
 
 Shipping demand comes from the gravity model, is split over the 12 regions, and is put into the
-MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 8 are extra:
+MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 9 are extra:
 
 | Step | Notebook | Where | Conda environment | What it does |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@ MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 8 are extra:
 | 6 | `6_methanol_test.ipynb` | here | `message` | test: methanol ships pay no onboard CO2 |
 | 7 | `7_alcohol_emission_factors.ipynb` | here | `message` | test: the same CO2 rule for ethanol and methanol ships, with references |
 | 8 | `8_electric_growth_test.ipynb` | here | `message` | test: electric ships with the same 2.5% growth limit as the other fuels |
+| 9 | `9_count_ship_co2_once.ipynb` | here | `message` | proof, fix and test: the CO2 of ship fuel is counted once |
 
 Each notebook has its settings in the first code cell. For a new MESSAGE run with the same demand, start at step 3.
 
@@ -29,11 +30,12 @@ Each notebook has its settings in the first code cell. For a new MESSAGE run wit
 * **Hydrogen limit:** in both cases the 10% limit on hydrogen ships also holds in 2110. Runs without "LH2 fix" in the name do not have this.
 * **Electric ships:** new builds use a growth limit of 2.5% per year, like the other fuels (`ELECTRIC_GROWTH` in `regionalise_shipping.py`).
   The runs in the table above still have 7.5%.
-* **Known problem, not fixed yet: ship CO2 is counted twice.** The model books carbon when oil and gas are extracted, and exports take it off again.
-  Ship fuel came from exports in the base, but our regional `*_tobunker` takes it from the region and takes nothing off. So fuel oil, light oil
-  and LNG ships pay twice in the regional runs, and biomass methanol ships pay although they should pay nothing.
-* **Open question, waiting for Diogo's answer:** methanol ships pay the carbon price on all their CO2, also when the methanol is made from biomass;
-  ethanol ships pay nothing. This decides between ethanol and methanol in the 1000f runs (see notebook 6). Until then, treat that split as provisional.
+* **All regional carbon-price runs without `ship_co2_once=True` in `runs.csv` count ship CO2 twice** (v1, bilateral, v2, v3, v4 and the tests of notebooks 6, 7 and 8).
+  Do not use their ship fuel mix. In those runs fuel oil, light oil and LNG ships pay the carbon price twice, and ships on methanol from
+  biomass pay although they should pay nothing. Baselines without a carbon price keep the same fuel mix; only their world CO2 is too high,
+  by the CO2 of the ships.
+* **Fixed** in `regionalise_shipping.py` (`count_ship_co2_once`, setting `SHIP_CO2_ONCE` in notebook 3). Test runs: `SSP2 v6.6 shipping v4 CO2 once A ...`,
+  see notebook 9. With the fix, methanol from biomass is chosen instead of ethanol. The main runs have not been replaced yet.
 
 ## Files
 
