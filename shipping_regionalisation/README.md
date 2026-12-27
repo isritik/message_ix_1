@@ -1,7 +1,7 @@
 # Regional shipping in MESSAGEix
 
 Shipping demand comes from the gravity model, is split over the 12 regions, and is put into the
-MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 7 are extra:
+MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 8 are extra:
 
 | Step | Notebook | Where | Conda environment | What it does |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ MESSAGEix Materials R12 model. Run steps 1 to 4 in this order; 5 to 7 are extra:
 | 5 | `5_fuel_parameters.ipynb` | here | `message` | all costs, emission factors and limits that decide the ship fuel |
 | 6 | `6_methanol_test.ipynb` | here | `message` | test: methanol ships pay no onboard CO2 |
 | 7 | `7_alcohol_emission_factors.ipynb` | here | `message` | test: the same CO2 rule for ethanol and methanol ships, with references |
+| 8 | `8_electric_growth_test.ipynb` | here | `message` | test: electric ships with the same 2.5% growth limit as the other fuels |
 
 Each notebook has its settings in the first code cell. For a new MESSAGE run with the same demand, start at step 3.
 
@@ -26,6 +27,11 @@ Each notebook has its settings in the first code cell. For a new MESSAGE run wit
 
 * **Solve to 2110, report to 2100.** 2110 is a buffer year that keeps end-of-horizon effects away from the results. Never show it.
 * **Hydrogen limit:** in both cases the 10% limit on hydrogen ships also holds in 2110. Runs without "LH2 fix" in the name do not have this.
+* **Electric ships:** new builds use a growth limit of 2.5% per year, like the other fuels (`ELECTRIC_GROWTH` in `regionalise_shipping.py`).
+  The runs in the table above still have 7.5%.
+* **Known problem, not fixed yet: ship CO2 is counted twice.** The model books carbon when oil and gas are extracted, and exports take it off again.
+  Ship fuel came from exports in the base, but our regional `*_tobunker` takes it from the region and takes nothing off. So fuel oil, light oil
+  and LNG ships pay twice in the regional runs, and biomass methanol ships pay although they should pay nothing.
 * **Open question, waiting for Diogo's answer:** methanol ships pay the carbon price on all their CO2, also when the methanol is made from biomass;
   ethanol ships pay nothing. This decides between ethanol and methanol in the 1000f runs (see notebook 6). Until then, treat that split as provisional.
 

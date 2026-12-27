@@ -93,6 +93,7 @@ FUELS = {
     "lh2": ("LH2_tobunker", {"M1": "secondary"}),
 }
 SHARES = ["share_fossil_foil", "share_fossil_LNG", "share_LH2"]
+ELECTRIC_GROWTH = 0.025  # growth limit of electric ships per year, the same as the other ship fuels (0.075 in runs up to Dec 2026)
 
 
 def bunker_techs(scen):
@@ -444,14 +445,14 @@ def move_shares_to_world(scen, h2_limit_2110=True):
 
 
 # 10 ---------------------------------------------------------------------------
-def add_electric_ships(scen):
+def add_electric_ships(scen, growth=ELECTRIC_GROWTH):
     """Battery-electric ships for short-haul new ships (bulk, container,
     general, ro-ro) from 2025, in every region:
       elec_tobunker: 1 final electricity -> 0.9 at "bunker" (charging), 10 USD/MWh
       elec_bunker:   0.5 bunker electricity -> 1 unit shipping
     Investment = battery (15 kWh/kW x 400/250/125/100 USD/kWh in 2025/30/50/60)
     + 400 USD/kW drivetrain; fixed cost 2%/yr; life 15 yr; capacity factor 0.6.
-    Start-up 0.2 GWa per region, then at most +7.5%/yr. No CO2."""
+    Start-up 0.2 GWa per region, then at most +2.5%/yr (growth). No CO2."""
     sectors = [f"shp_{t}_short_future" for t in ["bulk", "container", "general", "roro"]]
     scen.add_set("technology", ["elec_tobunker", "elec_bunker"])
     scen.add_set("balance_equality", pd.DataFrame({"commodity": ["electr"], "level": ["bunker"]}))
@@ -490,7 +491,7 @@ def add_electric_ships(scen):
         scen.add_par("initial_activity_up", make_df("initial_activity_up", node_loc=n, technology="elec_bunker",
                                                     year_act=years, time="year", value=0.2, unit="GWa"))
         scen.add_par("growth_activity_up", make_df("growth_activity_up", node_loc=n, technology="elec_bunker",
-                                                   year_act=years, time="year", value=0.075, unit="%"))
+                                                   year_act=years, time="year", value=growth, unit="%"))
     # counted with the other ship fuels in the share constraints and in "bunkers"
     cat = scen.set("cat_tec")
     types = cat.loc[cat["type_tec"].str.startswith("maritime_fuel_total") | (cat["type_tec"] == "bunkers"),
@@ -589,7 +590,8 @@ def calibration_table(scen, base, coef, target):
 
 
 # ------------------------------------------------------------------------------
-def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None, h2_limit_2110=True):
+def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None, h2_limit_2110=True,
+          electric_growth=ELECTRIC_GROWTH):
     """Apply all steps. scen: checked-out clone of the base; base: the solved
     base (for 2020 trade); shares: gravity shares rows for one SSP;
     mariteam: mariteam_compiled.csv rows for that SSP, indexed by year;
@@ -597,7 +599,8 @@ def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None,
            ammonia coefficients) or "C" (all exogenous);
     imo_cap: keep the IMO ship-emission cap (default: removed);
     fuel_mix: optional regional 2015 bunker fuel mix (see split_history);
-    h2_limit_2110: use the 2100 limit on hydrogen ships in 2110 too (False = as in v3)."""
+    h2_limit_2110: use the 2100 limit on hydrogen ships in 2110 too (False = as in v3);
+    electric_growth: growth limit of electric ships per year (0.025; use 0.075 to repeat the older runs)."""
     assert links in ("A", "A2", "C"), "links must be A, A2 or C"
     set_sectors(links)
     if links == "C":  # oil tankers become exogenous: they need regional shares and MariTEAM levels
@@ -619,7 +622,7 @@ def build(scen, base, shares, mariteam, links="A", imo_cap=False, fuel_mix=None,
     copy_bunker_limits(scen, weight)
     add_regional_tobunker(scen)
     move_shares_to_world(scen, h2_limit_2110)
-    add_electric_ships(scen)
+    add_electric_ships(scen, electric_growth)
     add_capture_to_shares(scen)
     clean_up(scen, imo_cap)
 
